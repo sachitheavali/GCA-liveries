@@ -1,0 +1,15 @@
+{
+  "dependencies": [],
+  "content_type": "LIVERY",
+  "title": "Caribbean Airlines 9Y-BAR",
+  "manufacturer": "iFly",
+  "creator": "Just Flightsim",
+  "package_version": "1.1.0.3",
+  "minimum_game_version": "1.37.19",
+  "release_notes": {
+    "neutral": {
+      "LastUpdate": "",
+      "OlderHistory": ""
+    }
+  }
+}
