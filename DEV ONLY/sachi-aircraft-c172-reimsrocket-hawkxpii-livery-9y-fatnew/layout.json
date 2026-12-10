@@ -1,0 +1,54 @@
+{
+  "content": [
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/aircraft.cfg",
+      "size": 890,
+      "date": 134414112195789593
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/C172SP_AIRFRAME_FUSELAGE_ALBD.PNG.DDS",
+      "size": 11184952,
+      "date": 134414112312381108
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/C172SP_AIRFRAME_FUSELAGE_ALBD.PNG.DDS.json",
+      "size": 102,
+      "date": 134414112312381108
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/C172SP_AIRFRAME_TAILLANDING_ALBD.PNG.DDS",
+      "size": 11184952,
+      "date": 134414117861999723
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/C172SP_AIRFRAME_TAILLANDING_ALBD.PNG.DDS.json",
+      "size": 102,
+      "date": 134414117861999723
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/C172SP_AIRFRAME_WINGS_ALBD.PNG.DDS",
+      "size": 2796344,
+      "date": 134414112334436059
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/C172SP_AIRFRAME_WINGS_ALBD.PNG.DDS.json",
+      "size": 102,
+      "date": 134414112334436059
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/texture.cfg",
+      "size": 408,
+      "date": 134414112195799576
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/thumbnail.jpg",
+      "size": 20724,
+      "date": 134414112195907369
+    },
+    {
+      "path": "SimObjects/Airplanes/9Y-FAT/texture.9Y-FAT/thumbnail_small.jpg",
+      "size": 8749,
+      "date": 134414112195948520
+    }
+  ]
+}
