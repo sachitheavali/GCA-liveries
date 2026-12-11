@@ -1,0 +1,2393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+    <LODS>
+	<LOD minSize="0" ModelFile="bagolu-c172-reimsrocket-interior.gltf"/>
+    </LODS>
+    <Animation name="pilot" guid="98B084D0-172B-46D1-890F-FD26A962416A" type="Sim" typeParam2="pilot" typeParam="AutoPlay"/>
+
+    <PartInfo>
+	<Name>pilot</Name>
+	<AnimLength>100</AnimLength>
+	<Visibility>
+	    <Parameter>
+		<Code>
+		    (A:PLANE IN PARKING STATE, bool) if{ 0 } els{ 1 }
+		</Code>
+	    </Parameter>
+	</Visibility>
+    </PartInfo>
+    <Behaviors>
+
+    <!-- INCLUDES ########################## -->
+	<Include ModelBehaviorFile="Asobo\Common.xml"/>
+	<Include ModelBehaviorFile="Asobo\Generic.xml"/>
+	<Include ModelBehaviorFile="Asobo\NAVCOM\NavComSystem.xml"/>
+	<Include ModelBehaviorFile="Asobo\Transponder\Transponder.xml"/>
+	<Include ModelBehaviorFile="Asobo\NAVCOM\ADF.xml"/>
+	<Include ModelBehaviorFile="Asobo\NAVCOM\KAP140.xml"/>
+	<Include ModelBehaviorFile="Asobo\GlassCockpit\AS5.xml"/>
+	<Include ModelBehaviorFile="Asobo\GPS\AS430.xml"/>
+	<Include ModelBehaviorFile="bagoluc172-reimsrocket\audio_panel_templates_pushbutton.xml"/>
+    <!-- ################################### -->
+
+    <!-- Avoid B78XH bugs with their rewrite of default templates -->
+    <Template Name = "BagoluC172_GT_Interaction_NoInteraction">
+	<DefaultTemplateParameters>
+	    <MOUSEFLAGS/>
+	    <DISABLE_INTERACTION_LOCK>True</DISABLE_INTERACTION_LOCK>
+	    <DISABLE_MOUSERECT>True</DISABLE_MOUSERECT>
+	</DefaultTemplateParameters>
+	<UseTemplate Name="ASOBO_GT_MouseRect">
+	    <CALLBACKCODE>0</CALLBACKCODE>
+	</UseTemplate>
+    </Template>
+
+    <!-- UPDATE POSTIT ################################### -->
+    <Component ID="bagoluC172_postit0" Node="bagoluC172_postit_1">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_POSTIT,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_postit1" Node="bagoluC172_postit_1">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_postit_1</NODE_ID>
+	  <LEFT_SINGLE_CODE>(L:BAGOLUC172_POSTIT,bool) ! (&gt;L:BAGOLUC172_POSTIT,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>Hide postit</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_postit2" Node="bagoluC172_postit_2">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_POSTIT,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_postit3" Node="bagoluC172_postit_2">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_postit_2</NODE_ID>
+	  <LEFT_SINGLE_CODE>(L:BAGOLUC172_POSTIT,bool) ! (&gt;L:BAGOLUC172_POSTIT,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>Hide postit</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <!-- ROOFWINDOWS ###################################### -->
+    <Component ID="bagoluC172_RoofWindowsint1" Node="bagoluC172_roofwindow_on">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_ROOFWINDOWS,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_RoofWindowsint2" Node="bagoluC172_roofwindow_off">
+       <UseTemplate Name="ASOBO_GT_Visibility_Code">
+	   <VISIBILITY_CODE>(L:BAGOLUC172_ROOFWINDOWS,bool) !</VISIBILITY_CODE>
+       </UseTemplate>
+    </Component>
+
+    <!-- BOOK ################################### -->
+    <Component ID="bagoluC172_book0" Node="bagoluC172_book_text">
+      <UseTemplate Name="BagoluC172_GT_Interaction_NoInteraction"/>
+    </Component>
+    <Component ID="bagoluC172_book1" Node="bagoluC172_book_2">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_book_2</NODE_ID>
+	  <ANIM_NAME>bagoluC172_book</ANIM_NAME>
+	  <ANIM_LAG>75</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_book,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_book,bool) ! (&gt;L:XML_bagoluC172_book,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>%((L:XML_bagoluC172_book))%{if}CLOSE HANDBOOK%{else}OPEN HANDBOOK%{end}</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <!-- CARDBOARD (maps) ################################### -->
+    <Component ID="bagoluC172_cardboard0" Node="bagoluC172_cardboard_main">
+      <UseTemplate Name="BagoluC172_GT_Interaction_NoInteraction"/>
+    </Component>
+    <Component ID="bagoluC172_cardboard1" Node="bagoluC172_cardboard_off">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_cardboard_axe0</NODE_ID>
+	  <ANIM_NAME>bagoluC172_cardboard_hide</ANIM_NAME>
+	  <ANIM_CODE>100 (L:BAGOLUC172_CARDBOARD,bool) 100 * -</ANIM_CODE>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <LEFT_SINGLE_CODE>(L:BAGOLUC172_CARDBOARD,bool) ! (&gt;L:BAGOLUC172_CARDBOARD,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cardboard2" Node="bagoluC172_cardboard_on">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARDBOARD,bool) !</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cardboard3" Node="bagoluC172_cardboard_off">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_cardboard_off</NODE_ID>
+	  <LEFT_SINGLE_CODE>0 (&gt;L:BAGOLUC172_CARDBOARD,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>STOW CARDBOARD</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cardboard4" Node="bagoluC172_cardboard_on">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_cardboard_on</NODE_ID>
+	  <LEFT_SINGLE_CODE>1 (&gt;L:BAGOLUC172_CARDBOARD,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>USE CARDBOARD</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <!-- TABLET ################################### -->
+    <Component ID="bagoluC172_tablet0" Node="bagoluC172_tablet_mask">
+      <UseTemplate Name="BagoluC172_GT_Interaction_NoInteraction"/>
+    </Component>
+    <Component ID="bagoluC172_tablet1" Node="bagoluC172_tabletPower">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_tabletPower</NODE_ID>
+	  <ANIM_NAME>bagoluC172_tablet</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_tablet,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	      (L:XML_bagoluC172_tablet,bool) ! (&gt;L:XML_bagoluC172_tablet,bool)
+	      1 (&gt;H:bagoluC172_tablet_onoff0,bool)
+	  </LEFT_SINGLE_CODE>
+	  <TOOLTIPID>%((L:XML_bagoluC172_tablet))%{if}STOW TABLET%{else}USE TABLET%{end}</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_tablet2" Node="bagoluC172_tabletshow1">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_tabletshow1</NODE_ID>
+	  <ANIM_NAME>bagoluC172_tablet</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_tablet,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	      (L:XML_bagoluC172_tablet,bool) ! (&gt;L:XML_bagoluC172_tablet,bool)
+	      1 (&gt;H:bagoluC172_tablet_onoff0,bool)
+	  </LEFT_SINGLE_CODE>
+	  <TOOLTIPID>%((L:XML_bagoluC172_tablet))%{if}STOW TABLET%{else}USE TABLET%{end}</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <Component ID="bagoluC172_tablet3a" Node="bagoluC172_tablet3a">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_tablet_home</NODE_ID>
+	  <ANIM_NAME>bagoluC172_tablet_home</ANIM_NAME>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <ANIM_CODE>100 (L:XML_bagoluC172_tablet_home,bool) 100 * -</ANIM_CODE>
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_tablet3b" Node="bagoluC172_tablet3b">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_tablet_sky4sim</NODE_ID>
+	  <ANIM_NAME>bagoluC172_tablet_sky4sim</ANIM_NAME>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <ANIM_CODE>100 (L:XML_bagoluC172_tablet_sky4sim,bool) 100 * -</ANIM_CODE>
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>    
+    <Component ID="bagoluC172_tablet3c" Node="bagoluC172_tablet3c">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_tablet_gtn750</NODE_ID>
+	  <ANIM_NAME>bagoluC172_tablet_gtn750</ANIM_NAME>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <ANIM_CODE>100 (L:XML_bagoluC172_tablet_gtn750,bool) 100 * -</ANIM_CODE>
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_tablet3d" Node="bagoluC172_tablet3d">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_tablet_efb</NODE_ID>
+	  <ANIM_NAME>bagoluC172_tablet_efb</ANIM_NAME>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <ANIM_CODE>100 (L:XML_bagoluC172_tablet_efb,bool) 100 * -</ANIM_CODE>
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_tabletbutton0" Node="bagoluC172_tabletButton00">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_tabletButton00</NODE_ID>
+	  <!--<LEFT_SINGLE_CODE>1 (&gt;L:XML_bagoluC172_tablet_btn0,bool)</LEFT_SINGLE_CODE>-->
+	  <LEFT_SINGLE_CODE>1 (&gt;H:bagoluC172_tablet_btn0,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>HOME</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <!-- CHECKLISTS ################################### -->
+    <Component ID="bagoluC172_checklists0" Node="bagoluC172_checklists_axe0">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARDLIST,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_checklists1" Node="bagoluC172_checklists_text">
+      <UseTemplate Name="BagoluC172_GT_Interaction_NoInteraction"/>
+    </Component>
+    <Component ID="bagoluC172_checklists2" Node="bagoluC172_checklists_handle1">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_checklists_handle1</NODE_ID>
+	  <ANIM_NAME>bagoluC172_checklists1</ANIM_NAME>
+	  <ANIM_LAG>300</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_checklists1,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_checklists1,bool) ! (&gt;L:XML_bagoluC172_checklists1,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>%((L:XML_bagoluC172_checklists1))%{if}CLOSE CHECKLISTS%{else}CHECKLISTS%{end}</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_checklists3" Node="bagoluC172_checklists_text">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:XML_bagoluC172_checklists1,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+
+    <!-- DOC ################################### -->
+    <Component ID="bagoluC172_doc0" Node="bagoluC172_doc_handle1">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_HIDE_MANUAL_LOGO,bool) !</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_doc1" Node="bagoluC172_doc_handle1b">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_HIDE_MANUAL_LOGO,bool) !</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_doc2" Node="bagoluC172_doc_text">
+      <UseTemplate Name="BagoluC172_GT_Interaction_NoInteraction"/>
+    </Component>
+    <Component ID="bagoluC172_doc2" Node="bagoluC172_doc_handle1">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_doc_handle1</NODE_ID>
+	  <ANIM_NAME>bagoluC172_doc0</ANIM_NAME>
+	  <ANIM_CODE>(L:BAGOLUC172_DOC,bool) 100 *</ANIM_CODE>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <LEFT_SINGLE_CODE>(L:BAGOLUC172_DOC,bool) ! (&gt;L:BAGOLUC172_DOC,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>%((L:BAGOLUC172_DOC))%{if}CLICK HERE TO CLOSE HELP%{else}CLICK HERE TO GET HELP ON THIS MOD%{end}</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_doc3" Node="bagoluC172_doc_handle1b">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_doc_handle1b</NODE_ID>
+	  <ANIM_NAME>bagoluC172_doc0</ANIM_NAME>
+	  <ANIM_CODE>(L:BAGOLUC172_DOC,bool) 100 *</ANIM_CODE>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <LEFT_SINGLE_CODE>(L:BAGOLUC172_DOC,bool) ! (&gt;L:BAGOLUC172_DOC,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>%((L:BAGOLUC172_DOC))%{if}CLICK HERE TO CLOSE HELP%{else}CLICK HERE TO GET HELP ON THIS MOD%{end}</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_doc4" Node="bagoluC172_doc_handle2">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_doc_handle2</NODE_ID>
+	  <ANIM_NAME>bagoluC172_doc0</ANIM_NAME>
+	  <ANIM_CODE>(L:BAGOLUC172_DOC,bool) 100 *</ANIM_CODE>
+	  <ANIM_LAG>5000</ANIM_LAG>
+	  <LEFT_SINGLE_CODE>0 (&gt;L:BAGOLUC172_DOC,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>CLICK HERE TO CLOSE HELP</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <!-- PANEL COVER ################################### -->
+    <Component ID="bagoluC172_panel_cover0" Node="bagoluC172_panel_cover0">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_HZG5,bool) ! (L:BAGOLUC172_FDGYRO,bool) (L:BAGOLUC172_PANEL_COVER,bool) and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_panel_cover1" Node="bagoluC172_panel_cover1">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_HZG5,bool) (L:BAGOLUC172_FDGYRO,bool) (L:BAGOLUC172_PANEL_COVER,bool) and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_panel_cover2" Node="bagoluC172_panel_cover2">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_HZG5,bool) ! (L:BAGOLUC172_FDGYRO,bool) ! (L:BAGOLUC172_PANEL_COVER,bool) and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_panel_cover3" Node="bagoluC172_panel_cover3">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_HZG5,bool) (L:BAGOLUC172_FDGYRO,bool) ! (L:BAGOLUC172_PANEL_COVER,bool) and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+
+    <!-- BUTTONS CHECKLIST ################################### -->
+    <Component ID="bagoluC172_bcl_00" Node="bagoluC172_buttonslist0">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_BUTTONSLIST,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_01" Node="bagoluC172_bcl_01">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_01</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_01</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_01,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_01,bool) ! (&gt;L:XML_bagoluC172_bcl_01,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_02" Node="bagoluC172_bcl_02">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_02</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_02</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_02,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_02,bool) ! (&gt;L:XML_bagoluC172_bcl_02,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_03" Node="bagoluC172_bcl_03">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_03</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_03</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_03,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_03,bool) ! (&gt;L:XML_bagoluC172_bcl_03,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_04" Node="bagoluC172_bcl_04">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_04</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_04</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_04,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_04,bool) ! (&gt;L:XML_bagoluC172_bcl_04,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_05" Node="bagoluC172_bcl_05">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_05</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_05</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_05,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_05,bool) ! (&gt;L:XML_bagoluC172_bcl_05,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_06" Node="bagoluC172_bcl_06">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_06</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_06</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_06,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_06,bool) ! (&gt;L:XML_bagoluC172_bcl_06,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_07" Node="bagoluC172_bcl_07">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_07</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_07</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_07,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_07,bool) ! (&gt;L:XML_bagoluC172_bcl_07,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_bcl_08" Node="bagoluC172_bcl_08">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>bagoluC172_bcl_08</NODE_ID>
+	  <ANIM_NAME>bagoluC172_bcl_08</ANIM_NAME>
+	  <ANIM_LAG>400</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_bcl_08,bool) 100 *</ANIM_CODE>      
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_bcl_08,bool) ! (&gt;L:XML_bagoluC172_bcl_08,bool)</LEFT_SINGLE_CODE>      
+	  <TOOLTIPID></TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <!-- CARGOS ################################### -->
+    <Component ID="bagoluC172_variousstuff0" Node="bagoluC172_various_stuff">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_VARIOUSSTUFF,bool) (L:BAGOLUC172_SKYDIVING,bool) ! and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_bags0" Node="bagoluC172_bags">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_BAGS,bool) (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_luggage0" Node="bagoluC172_luggage">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>
+		(L:BAGOLUC172_CARGO_L_EMPTY,bool) (L:BAGOLUC172_CARGO_R_EMPTY,bool) and (L:BAGOLUC172_BACK_SEATS,bool) or (L:BAGOLUC172_CARGO_LUGGAGE,bool) and (L:BAGOLUC172_SKYDIVING,bool) ! and (L:BAGOLUC172_CARGO_UNLOAD,bool) ! and
+	    </VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_camping0" Node="bagoluC172_camping">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_LR_CAMPING,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_crates0" Node="bagoluC172_crates_l">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_CRATES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_crates1" Node="bagoluC172_crates_r">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_CRATES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_cbboxes0" Node="bagoluC172_cbboxes_l">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_CBBOXES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_cbboxes1" Node="bagoluC172_cbboxes_r">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_CBBOXES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_tanks0" Node="bagoluC172_tanks_l">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_TANKS,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_tanks1" Node="bagoluC172_tanks_r">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_TANKS,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_fcases0" Node="bagoluC172_fcases_l">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_FCASES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_fcases1" Node="bagoluC172_fcases_r">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_FCASES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_plateforms0" Node="bagoluC172_plateform_l">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_CRATES,bool) (L:BAGOLUC172_CARGO_L_CBBOXES,bool) (L:BAGOLUC172_CARGO_L_TANKS,bool) (L:BAGOLUC172_CARGO_L_FCASES,bool) or or or (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_plateforms1" Node="bagoluC172_plateform_r">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_CRATES,bool) (L:BAGOLUC172_CARGO_R_CBBOXES,bool) (L:BAGOLUC172_CARGO_R_TANKS,bool) (L:BAGOLUC172_CARGO_R_FCASES,bool) or or or (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_SKYDIVING,bool) ! and and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_cargo_unload2">
+	<UseTemplate Name="ASOBO_GT_Update">
+	    <FREQUENCY>30</FREQUENCY>
+	    <UPDATE_CODE>(A:GROUND VELOCITY, Knots) 0.10 &gt; (A:SIM ON GROUND, Bool) 0 == or if{ 0 (&gt;L:BAGOLUC172_CARGO_UNLOAD) }</UPDATE_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_skydiving_seat" Node="bagoluC172_skydivingseat_on">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+
+    <!-- DOORS, WINDOWS ################################### -->
+    <Component ID="bagoluC172_Door_left" Node="Door_handle_left">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>Door_handle_left</NODE_ID>
+	  <ANIM_NAME>bagoluC172_Door_left</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Door_left,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    1 (&gt;K:0:TOGGLE_AIRCRAFT_EXIT)
+	    (L:XML_bagoluC172_Door_left,bool) ! (&gt;L:XML_bagoluC172_Door_left,bool)
+	  </LEFT_SINGLE_CODE>      
+	  <TOOLTIPID>LEFT DOOR</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_Door_right1_vis" Node="Door_right_axe0">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool) not</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>    
+    <Component ID="bagoluC172_Door_right1" Node="Door_handle_right">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>Door_handle_right</NODE_ID>
+	  <ANIM_NAME>bagoluC172_door_right</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Door_right,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    2 (&gt;K:0:TOGGLE_AIRCRAFT_EXIT)
+	    (L:XML_bagoluC172_Door_right,bool) ! (&gt;L:XML_bagoluC172_Door_right,bool)
+	  </LEFT_SINGLE_CODE>      
+	  <TOOLTIPID>RIGHT DOOR</TOOLTIPID>
+	</UseTemplate>
+    </Component>    
+    <Component ID="bagoluC172_Door_right2_vis" Node="Door_right_axe1vis">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>    
+    <Component ID="bagoluC172_Door_right2" Node="Door_handle_right2">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>Door_handle_right2</NODE_ID>
+	  <ANIM_NAME>bagoluC172_door_right2</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Door_right,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    2 (&gt;K:0:TOGGLE_AIRCRAFT_EXIT)
+	    (L:XML_bagoluC172_Door_right,bool) ! (&gt;L:XML_bagoluC172_Door_right,bool)
+	  </LEFT_SINGLE_CODE>      
+	  <TOOLTIPID>SKYDIVING DOOR</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_Door_right3" Node="Door_handle_right3">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>Door_handle_right3</NODE_ID>
+	  <ANIM_NAME>bagoluC172_door_right2</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Door_right,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    2 (&gt;K:0:TOGGLE_AIRCRAFT_EXIT)
+	    (L:XML_bagoluC172_Door_right,bool) ! (&gt;L:XML_bagoluC172_Door_right,bool)
+	  </LEFT_SINGLE_CODE>      
+	  <TOOLTIPID>SKYDIVING DOOR</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <Component ID="bagoluC172_close_doors">
+      <Update Frequency="2">
+	(A:AIRSPEED TRUE, knots) 30 &gt;=
+	(L:XML_bagoluC172_Door_left, bool) 1 &gt;= and
+	if{
+	    0 (&gt;L:XML_bagoluC172_Door_left, bool)
+	}    
+      </Update>
+      <Update Frequency="1.9">
+	(A:AIRSPEED TRUE, knots) 30 &gt;=
+	(L:BAGOLUC172_SKYDIVING,bool) not and
+	(L:XML_bagoluC172_Door_right, bool) 1 &gt;= and
+	if{
+	    0 (&gt;L:XML_bagoluC172_Door_right, bool)
+	}    
+      </Update>    
+      <Update Frequency="2.1">
+	(A:AIRSPEED TRUE, knots) 55 &gt;=
+	(L:BAGOLUC172_SKYDIVING,bool) and
+	(L:XML_bagoluC172_Door_right, bool) 1 &gt;= and
+	(A:ACCELERATION BODY X,feet per second squared) -17 &lt; and
+	if{
+	    0 (&gt;L:XML_bagoluC172_Door_right, bool)
+	}    
+      </Update>    
+    </Component>
+    <Component ID="bagoluC172_Window_left" Node="Door_left_window_handle">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>Door_left_window_handle</NODE_ID>
+	  <ANIM_NAME>bagoluC172_Window_left</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Window_left,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    3 (&gt;K:0:TOGGLE_AIRCRAFT_EXIT)
+	    (L:XML_bagoluC172_Window_left,bool) ! (&gt;L:XML_bagoluC172_Window_left,bool)
+	  </LEFT_SINGLE_CODE>
+	  <TOOLTIPID>LEFT WINDOW</TOOLTIPID>
+	  <WWISE_EVENT_1>audio_switch_intercom</WWISE_EVENT_1>
+	  <WWISE_EVENT_2>audio_switch_intercom</WWISE_EVENT_2>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_Window_right" Node="Door_right_window_handle">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>Door_right_window_handle</NODE_ID>
+	  <ANIM_NAME>bagoluC172_Window_right</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Window_right,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    4 (&gt;K:0:TOGGLE_AIRCRAFT_EXIT)
+	    (L:XML_bagoluC172_Window_right,bool) ! (&gt;L:XML_bagoluC172_Window_right,bool)
+	  </LEFT_SINGLE_CODE>
+	  <TOOLTIPID>RIGHT WINDOW</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_sounds">
+      <Update Frequency="5">
+	(L:XML_bagoluC172_Door_left, Bool) 1 &gt;=
+	(L:XML_bagoluC172_Door_right, Bool) 1 &gt;= or
+	(L:XML_bagoluC172_Window_left, Bool) 1 &gt;= or
+	(L:XML_bagoluC172_Window_right, Bool) 1 &gt;= or
+	if{
+	    1 (&gt;L:XML_bagoluC172_canopy_open, Bool)
+	}    
+	els{
+	    0 (&gt;L:XML_bagoluC172_canopy_open, Bool)
+	}
+      </Update>
+    </Component>
+
+    <!-- MANUAL DEFROST ################################### -->
+    <Component ID="bagoluC172_defrost0" Node="Windshield-Defroster">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>Windshield-Defroster.000</NODE_ID>
+	  <ANIM_NAME>Windshield-Defroster</ANIM_NAME>
+	  <ANIM_LAG>50</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_defrost_anim,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    (L:XML_bagoluC172_Window_left,bool) if{ 1 (&gt;L:XML_bagoluC172_defrost_anim,bool) }
+	  </LEFT_SINGLE_CODE>
+	  <TOOLTIPID>Manual defrost windshield</TOOLTIPID>
+	  <WWISE_EVENT_1>audio_switch_intercom</WWISE_EVENT_1>
+	  <WWISE_EVENT_2>audio_switch_intercom</WWISE_EVENT_2>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_defrost1">
+      <Update Frequency="2">
+	(L:XML_bagoluC172_defrost_anim,bool) (L:XML_bagoluC172_windshield_defrosted_timer1, number) 0 == and if{
+	    1 (&gt;L:XML_bagoluC172_windshield_defrosted_timer1, number)
+	}    
+      </Update>
+      <Update Frequency="2.01">
+	(L:XML_bagoluC172_windshield_defrosted_timer1, number) 0 &gt; if{
+	  (L:XML_bagoluC172_windshield_defrosted_timer1, number) 1 +
+	  (&gt;L:XML_bagoluC172_windshield_defrosted_timer1, number)
+	}    
+      </Update>
+      <Update Frequency="2.01">
+	(L:XML_bagoluC172_windshield_defrosted_timer1, number) 5 &gt;= if{
+	    1 (&gt;L:XML_bagoluC172_windshield_defrosted, bool)
+	    0 (&gt;L:XML_bagoluC172_defrost_anim,bool)
+	    0 (&gt;L:XML_bagoluC172_windshield_defrosted_timer1, number)
+	}    
+      </Update>
+    </Component>
+    <Component ID="bagoluC172_defrost2" Node="WINDSHIELD-part001">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:XML_bagoluC172_windshield_defrosted, bool) !</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_defrost3" Node="WINDSHIELD-part002">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:XML_bagoluC172_windshield_defrosted, bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+
+    <!-- GLOVE BOX ################################### -->
+    <Component ID="bagoluC172_GloveBox1" Node="GloveBoxButton">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>GloveBoxButton</NODE_ID>
+	  <ANIM_NAME>bagoluC172_Glovebox</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Glovebox,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    (L:XML_bagoluC172_Glovebox,bool) ! (&gt;L:XML_bagoluC172_Glovebox,bool)
+	  </LEFT_SINGLE_CODE>
+	  <TOOLTIPID>GLOVE BOX</TOOLTIPID>
+	  <WWISE_EVENT_1>cabin_heat_lever_on</WWISE_EVENT_1>
+	  <WWISE_EVENT_2>cabin_heat_lever_on</WWISE_EVENT_2> 
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_GloveBox2" Node="GloveBoxDoorInside">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>GloveBoxDoorInside</NODE_ID>
+	  <ANIM_NAME>bagoluC172_Glovebox</ANIM_NAME>
+	  <ANIM_LAG>100</ANIM_LAG>
+	  <ANIM_CODE>(L:XML_bagoluC172_Glovebox,bool) 100 *</ANIM_CODE>
+	  <LEFT_SINGLE_CODE>
+	    (L:XML_bagoluC172_Glovebox,bool) ! (&gt;L:XML_bagoluC172_Glovebox,bool)
+	  </LEFT_SINGLE_CODE>
+	  <TOOLTIPID>GLOVE BOX</TOOLTIPID>
+	  <WWISE_EVENT_1>cabin_heat_lever_on</WWISE_EVENT_1>
+	  <WWISE_EVENT_2>cabin_heat_lever_on</WWISE_EVENT_2> 
+	</UseTemplate>
+    </Component>
+
+    <!-- MICROPHONE ################################### -->
+    <Component ID="bagoluC172_Microphone1" Node="PanelMicrophone">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:XML_bagoluC172_Microphone1,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>    
+    <Component ID="bagoluC172_Microphone2" Node="PanelMicrophoneSlot">
+	<UseTemplate Name="ASOBO_GT_Switch_Code">
+	  <NODE_ID>PanelMicrophoneSlot</NODE_ID>
+	  <LEFT_SINGLE_CODE>(L:XML_bagoluC172_Microphone1,bool) ! (&gt;L:XML_bagoluC172_Microphone1,bool)</LEFT_SINGLE_CODE>
+	  <TOOLTIPID>%((L:XML_bagoluC172_Microphone1))%{if}UNPLUG MICROPHONE%{else}PLUG MICROPHONE%{end}</TOOLTIPID>
+	</UseTemplate>
+    </Component>
+
+    <!-- COMPASS ################################### -->
+    <Component ID="bagoluC172_compass1" Node="CompassRef1">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_COMPASS1,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_compass2" Node="CompassRef2">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_COMPASS2,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+
+    <!-- SUN VISORS ################################### -->
+    <Template Name="bagoluC172_Sun_Visors">
+      <DefaultTemplateParameters>
+	<USE_TRAJECTORY_DRAG_MODE>True</USE_TRAJECTORY_DRAG_MODE>
+	<SCROLL_INCREMENT>701</SCROLL_INCREMENT>
+      </DefaultTemplateParameters>
+      <Component ID="#ID#" Node="#NODE_ID#">
+	<UseTemplate Name="ASOBO_GT_Lever_DraggingWheelLeftDrag_Axis">
+	  <CURSOR>Grab</CURSOR>
+	  <NO_ARROWS/>
+	  <DRAG_CODE>
+	    16384 (M:DragPercent) *
+	    16384 min 0 max (>L:XMLVAR_bagoluC172_sun_visor_#ID#)
+	  </DRAG_CODE>
+	  <ANIM_CODE>(L:XMLVAR_bagoluC172_sun_visor_#ID#, position 16k) 16384 / 100 *</ANIM_CODE>
+	  <ANIM_NAME>bagoluC172_sun_visor_#ID#</ANIM_NAME>
+	  <DRAG_ANIM_NAME>bagoluC172_sun_visor_#ID#</DRAG_ANIM_NAME>
+	  <POSITIVE_AXIS_CODE>(L:XMLVAR_bagoluC172_sun_visor_#ID#, position 16k) #SCROLL_INCREMENT# + 16384 min (>L:XMLVAR_bagoluC172_sun_visor_#ID#)</POSITIVE_AXIS_CODE>
+	  <NEGATIVE_AXIS_CODE>(L:XMLVAR_bagoluC172_sun_visor_#ID#, position 16k) #SCROLL_INCREMENT# - 0 max (>L:XMLVAR_bagoluC172_sun_visor_#ID#)</NEGATIVE_AXIS_CODE>
+	  <TOOLTIPID>Sun Visor</TOOLTIPID>
+	  <WWISE_EVENT_1>cabin_heat_lever_on</WWISE_EVENT_1>
+	  <WWISE_EVENT_2>audio_switch_intercom</WWISE_EVENT_2> 
+	</UseTemplate>
+      </Component>
+    </Template>
+
+    <Component ID="Sun_visors_left1">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_left1</NODE_ID>
+	<ID>left1</ID>
+      </UseTemplate>
+    </Component>
+    <Component ID="Sun_visors_left2">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_left2</NODE_ID>
+	<ID>left2</ID>
+      </UseTemplate>
+    </Component>
+    <Component ID="Sun_visors_left3">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_left3</NODE_ID>
+	<ID>left3</ID>
+      </UseTemplate>
+    </Component>
+    <Component ID="Sun_visors_left4">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_left4</NODE_ID>
+	<ID>left4</ID>
+      </UseTemplate>
+    </Component>
+    <Component ID="Sun_visors_right1">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_right1</NODE_ID>
+	<ID>right1</ID>
+      </UseTemplate>
+    </Component>
+    <Component ID="Sun_visors_right2">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_right2</NODE_ID>
+	<ID>right2</ID>
+      </UseTemplate>
+    </Component>
+    <Component ID="Sun_visors_right3">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_right3</NODE_ID>
+	<ID>right3</ID>
+      </UseTemplate>
+    </Component>
+    <Component ID="Sun_visors_right4">
+      <UseTemplate Name="bagoluC172_Sun_Visors">
+	<NODE_ID>bagoluC172_sun_visor_right4</NODE_ID>
+	<ID>right4</ID>
+      </UseTemplate>
+    </Component>
+
+    <!-- BACKSEATS ################################### -->
+    <Component ID="back_seats" Node="SeatsBackOldies">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_BACK_SEATS,bool) (L:BAGOLUC172_SKYDIVING,bool) not and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="front_right_seat" Node="SeatsFrontRightOldies">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_FRONT_RIGHT_SEAT,bool) (L:BAGOLUC172_SKYDIVING,bool) not and</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+
+    <Component ID="bagoluC172_LEFTPASSENGER" Node="LeftPassenger">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		<VISIBILITY_CODE>(L:BAGOLUC172_BACK_SEATS,bool) (L:BAGOLUC172_LEFTPASSENGER,bool) and (L:BAGOLUC172_SKYDIVING,bool) not and</VISIBILITY_CODE>
+	    </UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_RIGHTPASSENGER" Node="RightPassenger">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		    <VISIBILITY_CODE>(L:BAGOLUC172_BACK_SEATS,bool) (L:BAGOLUC172_RIGHTPASSENGER,bool) and (L:BAGOLUC172_SKYDIVING,bool) not and</VISIBILITY_CODE>
+	    </UseTemplate>
+    </Component>
+
+    <!-- ELECTRICAL ######################## -->
+    <Component ID="ELECTRICAL_Instruments">
+	<UseTemplate Name="ASOBO_ELECTRICAL_Switch_Battery_Master_Template">
+	    <TT_DESCRIPTION_ID>@TT_Package.ELECTRICAL_BATTERY_ACTION_SET_SOLO</TT_DESCRIPTION_ID>	
+	    <NODE_ID>ELECTRICAL_Switch_Battery_Master_b</NODE_ID>
+	    <ANIM_NAME>ELECTRICAL_Switch_Battery_Master_b</ANIM_NAME>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_ELECTRICAL_Switch_Alternator_Template">
+	    <TT_DESCRIPTION_ID>@TT_Package.ELECTRICAL_ALTERNATOR_ACTION_SET_SOLO</TT_DESCRIPTION_ID>
+	    <NODE_ID>ELECTRICAL_Switch_Alternator_b</NODE_ID>
+	    <ANIM_NAME>ELECTRICAL_Switch_Alternator_b</ANIM_NAME>    
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_ELECTRICAL_Switch_Avionics_Bus_Template">
+	    <ID>1</ID>
+	    <SOURCE_BUS_ID>1</SOURCE_BUS_ID><!-- BUS_1 -->
+	    <AVIONICS_BUS_ID>2</AVIONICS_BUS_ID><!-- AVIONICS_BUS_1 -->
+	    <AVIONICS_CIRCUIT_ID>24</AVIONICS_CIRCUIT_ID><!-- AVIONICS 1-->
+	    <NODE_ID>ELECTRICAL_Switch_Avionics_Master_1_b</NODE_ID>
+	    <ANIM_NAME>ELECTRICAL_Switch_Avionics_Master_1_b</ANIM_NAME>
+	</UseTemplate>	
+	<CameraTitle>Instruments</CameraTitle>
+    </Component>
+    <Component ID="ELECTRICAL_LightSwitches">
+	<UseTemplate Name="ASOBO_ELECTRICAL_Switch_Magneto_Template">
+	    <ANIM_NAME>ELECTRICAL_Switch_Magneto</ANIM_NAME>
+	    <NODE_ID>ELECTRICAL_Switch_Magneto</NODE_ID>
+	    <SWITCH_DIRECTION>Horizontal</SWITCH_DIRECTION>
+	    <ANIM_EVENT_EFFECT_NAME>CAM_ELECTRICAL_Switch</ANIM_EVENT_EFFECT_NAME>
+	    <NORMALIZED_TIME>0.75</NORMALIZED_TIME>
+	    <DIRECTION>Forward</DIRECTION>
+	    <INDEX_OFF>0</INDEX_OFF>
+	    <INDEX_RIGHT>1</INDEX_RIGHT>
+	    <INDEX_LEFT>2</INDEX_LEFT>
+	    <INDEX_BOTH>3</INDEX_BOTH>
+	    <ARROW_TYPE>Curved</ARROW_TYPE>
+	    <USE_STARTER/>
+	    <STATE_MAX_TIMER>3</STATE_MAX_TIMER>
+	    <ANIMTIP_0>TT:COCKPIT.TOOLTIPS.MAGNETO_START_SWITCH_OFF</ANIMTIP_0>
+	    <ANIMTIP_1>TT:COCKPIT.TOOLTIPS.MAGNETO_START_SWITCH_R</ANIMTIP_1>
+	    <ANIMTIP_2>TT:COCKPIT.TOOLTIPS.MAGNETO_START_SWITCH_L</ANIMTIP_2>
+	    <ANIMTIP_3>TT:COCKPIT.TOOLTIPS.MAGNETO_START_SWITCH_BOTH</ANIMTIP_3>
+	    <ANIMTIP_4>TT:COCKPIT.TOOLTIPS.MAGNETO_START_SWITCH_START</ANIMTIP_4>	    
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_ENGINE_Lever_Primer_Template">
+	    <NODE_ID>ENGINE_LEVER_PRIMER</NODE_ID>
+	    <ANIM_NAME>ENGINE_LEVER_PRIMER</ANIM_NAME>
+	    <INVERT_SWITCH_ON_CONDITION>True</INVERT_SWITCH_ON_CONDITION>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_GT_Interaction_Tooltip">
+	    <NODE_ID>ELECTRICAL_Switch_Power12V</NODE_ID>
+	</UseTemplate>
+	<Component ID="ELECTRICAL_Panel_Breakers" Node="Breakers">
+	    <PartID>ELECTRICAL_Panel_Breakers</PartID>
+	</Component>
+	<CameraTitle>Light Switches</CameraTitle>
+    </Component>
+
+    <!-- ENGINE ############################ -->
+    <Component ID="ENGINE">
+	<UseTemplate Name="ASOBO_ENGINE_Lever_Throttle_Template">
+	    <TOOLTIPID>TT:COCKPIT.TOOLTIPS.THROTTLE_CONTROL</TOOLTIPID>
+	    <USE_TRAJECTORY_DRAG_MODE>True</USE_TRAJECTORY_DRAG_MODE>
+	    <HIGHLIGHT_NODE_ID>ENGINE_Lever_Throttle_1_Visual</HIGHLIGHT_NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_ENGINE_Lever_Propeller_Template">
+	    <USE_TRAJECTORY_DRAG_MODE>True</USE_TRAJECTORY_DRAG_MODE>
+	    <HIGHLIGHT_NODE_ID>ENGINE_Lever_Propeller_1_visual</HIGHLIGHT_NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_ENGINE_Lever_CowlFlaps_Template">
+	    <ID>1</ID>
+	    <USE_TRAJECTORY_DRAG_MODE>True</USE_TRAJECTORY_DRAG_MODE>
+	</UseTemplate>
+	<CameraTitle>Pedestal</CameraTitle>
+    </Component>
+
+    <!-- FUEL ############################## -->
+    <Component ID="FUEL_Pedestal">
+	<UseTemplate Name="ASOBO_FUEL_Lever_Mixture_Template">
+	    <BUTTON_NODE_ID>FUEL_Lever_Mixture_1b_Button</BUTTON_NODE_ID>
+	    <NODE_ID>FUEL_Lever_Mixture_1b</NODE_ID>
+	    <USE_TRAJECTORY_DRAG_MODE>True</USE_TRAJECTORY_DRAG_MODE>
+	    <HIGHLIGHT_NODE_ID>FUEL_Lever_Mixture_1b_Visual</HIGHLIGHT_NODE_ID>
+	</UseTemplate>    
+	<UseTemplate Name="ASOBO_FUEL_Switch_Cutoff_Template">
+	    <INVERT_ANIM>True</INVERT_ANIM>
+	    <HIGHLIGHT_NODE_ID>FUEL_Switch_Cutoff_1_Visual</HIGHLIGHT_NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_FUEL_Knob_Selector_Template"> 
+	    <HIGHLIGHT_NODE_ID>FUEL_Lever_Selector_Visual</HIGHLIGHT_NODE_ID>
+	    <NODE_ID>FUEL_Lever_Selector</NODE_ID>
+	    <ANIM_NAME>FUEL_Lever_Selector</ANIM_NAME>
+	    <SELECTOR_STATE_0>LEFT</SELECTOR_STATE_0>
+	    <SELECTOR_STATE_1>ALL</SELECTOR_STATE_1>
+	    <SELECTOR_STATE_2>RIGHT</SELECTOR_STATE_2>
+	</UseTemplate>
+	<CameraTitle>Pedestal</CameraTitle>
+    </Component>
+    <Component ID="FUEL_Light_Switches">
+	<UseTemplate Name="ASOBO_FUEL_Switch_Pump_Template">
+		<NODE_ID>FUEL_Switch_Pump_b</NODE_ID>
+		<ANIM_NAME>FUEL_Switch_Pump_b</ANIM_NAME>
+		<PART_ID>FUEL_Switch_Pump_b</PART_ID>
+	</UseTemplate>
+	<CameraTitle>Light Switches</CameraTitle>
+    </Component>
+
+    <!-- HANDLING ########################### -->
+    <Component ID="HANDLING">
+	<UseTemplate Name="ASOBO_HANDLING_Yoke_Hideable_Template">
+	    <NODE_ID>HANDLING_YOKE_1</NODE_ID>
+	    <YOKE_HIDER_NODE_ID>YOKE_LEFT_VISIBILITY</YOKE_HIDER_NODE_ID>
+	    <YOKE_NODE_ID>HANDLING_YOKE_1</YOKE_NODE_ID>
+	    <ANIM_NAME_YOKE_X>HANDLING_Yoke_Lever_StickLR</ANIM_NAME_YOKE_X>
+	    <ANIM_NAME_YOKE_Y>HANDLING_Yoke_Lever_StickForeAft</ANIM_NAME_YOKE_Y>
+	    <AP_CAN_DRIVE_ANIMATION>True</AP_CAN_DRIVE_ANIMATION>
+	    <ID>1</ID>
+	</UseTemplate>
+
+	<UseTemplate Name="ASOBO_HANDLING_Yoke_Hideable_Template">
+	    <NODE_ID>HANDLING_YOKE_2</NODE_ID>
+	    <YOKE_HIDER_NODE_ID>YOKE_RIGHT_VISIBILITY</YOKE_HIDER_NODE_ID>
+	    <YOKE_NODE_ID>HANDLING_YOKE_2</YOKE_NODE_ID>
+	    <ID>2</ID>
+	    <ONLY_HIDEABLE/>
+	</UseTemplate>
+
+	<UseTemplate Name="ASOBO_HANDLING_Yoke_Hideable_Template">
+	    <NODE_ID>HANDLING_Yoke_1_Cable</NODE_ID>
+	    <ID>1</ID>
+	    <ONLY_DECORATIVE/>
+	</UseTemplate>
+
+	<UseTemplate Name="ASOBO_HANDLING_Yoke_Hideable_Template">
+	    <NODE_ID>HANDLING_Yoke_2_Cable</NODE_ID>
+	    <ID>2</ID>
+	    <ONLY_DECORATIVE/>
+	</UseTemplate>
+
+	<Component ID="Yoke2_skydiving_mode" Node="HANDLING_YOKE_2">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		<VISIBILITY_CODE>(L:XMLVAR_YokeHidden2) ! (L:BAGOLUC172_SKYDIVING,bool) ! and</VISIBILITY_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="Yoke2_cable_skydiving_mode" Node="HANDLING_Yoke_2_Cable">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		<VISIBILITY_CODE>(L:XMLVAR_YokeHidden2) ! (L:BAGOLUC172_SKYDIVING,bool) ! and</VISIBILITY_CODE>
+	    </UseTemplate>
+	</Component>
+
+	<UseTemplate Name="ASOBO_HANDLING_Push_AP_Trim_Disc_Template">
+	    <TYPE>Elevator</TYPE>
+	    <NODE_ID>HANDLING_Yoke_Push_AP_Disconect</NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_HANDLING_Switch_ElevatorTrim_Template">
+	    <NODE_ID>HANDLING_Yoke_Switch</NODE_ID>
+	    <ANIMREF_ID>-1</ANIMREF_ID>
+	    <ANIMTIP_0_ON_CURSOR>UpArrow</ANIMTIP_0_ON_CURSOR>
+	    <ANIMTIP_1_ON_CURSOR>DownArrow</ANIMTIP_1_ON_CURSOR>
+	    <ANIMTIP_0>TT:COCKPIT.TOOLTIPS.MET_PITCH_TRIM_DN</ANIMTIP_0>
+	    <ANIMTIP_1>TT:COCKPIT.TOOLTIPS.MET_PITCH_TRIM_UP</ANIMTIP_1>
+	    <TRIM_LIMIT>19.5</TRIM_LIMIT>
+	    <IE_ELEVATOR_TRIM>Yoke</IE_ELEVATOR_TRIM>
+	</UseTemplate>	
+	<CameraTitle>Instruments</CameraTitle>
+    </Component>
+    <Component ID="HANDLING_Radio_Stack_Bottom">
+	<UseTemplate Name="ASOBO_HANDLING_Lever_Flaps_Continuous_Template">
+	    <USE_TRAJECTORY_DRAG_MODE>True</USE_TRAJECTORY_DRAG_MODE>
+	    <INVERT_IM_DRAG_INPUT_SCALAR>True</INVERT_IM_DRAG_INPUT_SCALAR>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_HANDLING_Indicator_Flaps_Template">
+	</UseTemplate>
+	<CameraTitle>Radio Stack Bottom</CameraTitle>
+    </Component>
+    <Component ID="HANDLING_Pedestal">
+	<UseTemplate Name="ASOBO_HANDLING_RudderPedals_Template">
+	    <RUDDERPEDALS_TYPE>MIXED</RUDDERPEDALS_TYPE>
+	    <NODE_ID_L_BRAKE_1>HANDLING_RudderPedals_Brake_1_1</NODE_ID_L_BRAKE_1>
+	    <NODE_ID_L_BRAKE_2>HANDLING_RudderPedals_Brake_2_1</NODE_ID_L_BRAKE_2>
+	    <NODE_ID_R_BRAKE_1>HANDLING_RudderPedals_Brake_1_2</NODE_ID_R_BRAKE_1>
+	    <NODE_ID_R_BRAKE_2>HANDLING_RudderPedals_Brake_2_2</NODE_ID_R_BRAKE_2>
+	    <NODE_ID_L_RUDDER>HANDLING_RudderPedals_1_1</NODE_ID_L_RUDDER>
+	    <NODE_ID_R_RUDDER>HANDLING_RudderPedals_1_2</NODE_ID_R_RUDDER>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_HANDLING_Indicator_ElevatorTrim_Template">
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_HANDLING_Wheel_ElevatorTrim_Template">
+	    <HIGHLIGHT_NODE_ID>HANDLING_Wheel_ElevatorTrim_Visual</HIGHLIGHT_NODE_ID>
+	    <IE_ELEVATOR_TRIM>Wheel</IE_ELEVATOR_TRIM>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_HANDLING_Knob_RudderTrim_Template">
+	    <NO_ARROWS/>
+	    <KNOB_HIGHLIGHT_NODE_ID>HANDLING_Knob_RudderTrim_Visual</KNOB_HIGHLIGHT_NODE_ID>
+	</UseTemplate>	
+	<CameraTitle>Pedestal</CameraTitle>
+    </Component>
+
+    <!-- LANDING_GEAR ####################### -->
+    <Component ID="LANDING_GEAR">
+	<UseTemplate Name="ASOBO_LANDING_GEAR_Switch_ParkingBrake_Template">
+	    <ANIM_DELAY>0.5</ANIM_DELAY>
+	    <INVERT_SWITCH_ON_CONDITION>True</INVERT_SWITCH_ON_CONDITION>
+	</UseTemplate>
+	<CameraTitle>Light Switches</CameraTitle>
+    </Component>
+
+    <!-- FLIGHT_INSTRUMENTS ########################### -->
+    <Component ID="FLIGHT_INSTRUMENTS">
+
+	<!-- ::: AIRSPEED INDICATOR ::: -->
+	<Component ID="INSTRUMENT_Airspeed" NODE_ID="INSTRUMENT_Needle_Airspeed_1">
+	    <!-- The frame number will be equal to the indicated airspeed in knots -->
+	    <PART_ID>INSTRUMENT_Needle_Airspeed_1</PART_ID>
+	    <UseTemplate Name="ASOBO_GT_Anim">
+		<ANIM_NAME>INSTRUMENT_Needle_Airspeed_1</ANIM_NAME>
+		<ANIM_LENGTH>175</ANIM_LENGTH>
+		<MAX_VALUE>175</MAX_VALUE>
+		<ANIM_CODE>
+		    (A:AIRSPEED INDICATED, knots) 
+		</ANIM_CODE>
+	    </UseTemplate>
+	</Component>
+
+	<!-- ::: ALTIMETER ::: -->
+	<Component ID="INSTRUMENT_Altimeter">
+	    <UseTemplate Name="ASOBO_INSTRUMENT_Altimeter_Template">
+		<PART_ID>INSTRUMENT_Altimeter</PART_ID>
+		<MIN_VALUE_STRIP>28.1</MIN_VALUE_STRIP>
+		<MAX_VALUE_STRIP>31.4</MAX_VALUE_STRIP>
+	    </UseTemplate>
+	</Component>
+
+	<!-- ::: ARTIFICIAL HORIZON ::: -->
+	<Component ID="bagoluC172_hz1" Node="INSTRUMENT_Artificial_Horizion_Root">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		<VISIBILITY_CODE>(L:BAGOLUC172_HZSTD,bool)</VISIBILITY_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="Artificial_Horizon">
+	    <UseTemplate Name="ASOBO_INSTRUMENT_AttitudeIndicator_Simple_Template">
+		<ID>1</ID>
+		<USE_FLAG/>
+		<USE_SUCTION_PRESSURE_CHECK/>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_INSTRUMENT_Knob_AttitudeCage_Template">
+		<NODE_ID>INSTRUMENT_AttitudeIndicator_Knob_1</NODE_ID>
+		<ANIM_NAME_KNOB>INSTRUMENT_AttitudeIndicator_Knob_1</ANIM_NAME_KNOB>
+		<NO_CAGE/>
+	    </UseTemplate>
+	</Component>
+
+	<!-- ::: TURN AND SLIP ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_Turn_Template">
+	</UseTemplate>
+
+	<!-- ::: VERTICAL SPEED INDICATOR ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_VerticalSpeed_Template">
+	    <MAX_VALUE>3000</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: DIRECTIONAL GYRO ::: -->
+	<Component ID="bagoluC172_fdgyro1" Node="INSTRUMENT_Directional_Gyro_Root">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		<VISIBILITY_CODE>(L:BAGOLUC172_FDGYRO,bool)</VISIBILITY_CODE>
+	    </UseTemplate>
+	</Component>
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_Heading_Template">
+	    <HEADING_KNOB/>
+	    <USE_FLAG/>    
+	    <USE_ELECTRICAL_CHECK>True</USE_ELECTRICAL_CHECK>
+	</UseTemplate>
+
+	<!-- ::: RPM ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_Engine_RPM_Template">
+	    <UNITS>rpm</UNITS>
+	    <MIN_VALUE>0</MIN_VALUE>
+	    <MAX_VALUE>3500</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: MANIFOLD PRESSURE ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_ManifoldPressure_Template">
+	    <MIN_VALUE>0</MIN_VALUE>
+	    <MAX_VALUE>100</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: FUEL FLOW ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_FuelFlow_Template">
+	    <MIN_VALUE>0</MIN_VALUE>
+	    <MAX_VALUE>20</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: SUCTION ::: -->
+	<UseTemplate Name="ASOBO_PRESSURIZATION_Needle_Suction_Template">
+	    <MIN_VALUE>0</MIN_VALUE>
+	    <MAX_VALUE>10</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: EGT ::: -->
+	<Component ID="INSTRUMENT_Needle_EGT" Node="INSTRUMENT_Needle_EGT">
+	    <Parameters Type="Default">
+		<SIMVAR>ENG EXHAUST GAS TEMPERATURE:1</SIMVAR>
+		<UNITS>Fahrenheit</UNITS>
+		<MIN_VALUE>700</MIN_VALUE>
+		<MAX_VALUE>1700</MAX_VALUE>
+		<NODE_ID>INSTRUMENT_Needle_EGT</NODE_ID>
+		<ANIM_NAME>INSTRUMENT_Needle_EGT</ANIM_NAME>
+	    </Parameters>
+	    <UseTemplate Name="ASOBO_GT_Anim_Code">
+		<ANIM_LENGTH>100</ANIM_LENGTH>
+		<ANIM_CODE>
+		    (A:#SIMVAR#, #UNITS#) #MIN_VALUE# - 0 max #MAX_VALUE# min #MAX_VALUE# #MIN_VALUE# - / 100 *
+		</ANIM_CODE>
+	    </UseTemplate>
+	</Component>
+
+	<!-- ::: OAT ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_OAT_Template">
+	    <MIN_VALUE>-50</MIN_VALUE>
+	    <MAX_VALUE>70</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: FUEL LEFT & RIGHT ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_Fuel_Quantity_Template">
+	    <TWO_NEEDLE_IN_CONTAINER>True</TWO_NEEDLE_IN_CONTAINER>
+	    <TANK_ID>LEFT MAIN</TANK_ID>
+	    <TANK_ID2>RIGHT MAIN</TANK_ID2>
+	</UseTemplate>	    
+
+	<!-- ::: AMMETER ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_Ammeter_Template">
+	    <SIMVAR>ELECTRICAL MAIN BUS AMPS</SIMVAR>
+	    <FAILURE_CODE>50</FAILURE_CODE>
+	</UseTemplate>
+
+	<!-- ::: CYLINDER TEMPERATURE ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_CylinderHead_Temperature_Template">
+	    <UNITS>Fahrenheit</UNITS>
+	    <MIN_VALUE>200</MIN_VALUE>
+	    <MAX_VALUE>500</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: OIL TEMPERATURE ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_Oil_Temperature_Template">
+	    <UNITS>Fahrenheit</UNITS>
+	    <MIN_VALUE>100</MIN_VALUE>
+	    <MAX_VALUE>230</MAX_VALUE>
+	</UseTemplate>
+
+	<!-- ::: OIL PRESSURE ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_Oil_Pressure_Template">
+	    <UNITS>psi</UNITS>
+	    <MIN_VALUE>0</MIN_VALUE>
+	    <MAX_VALUE>100</MAX_VALUE>
+	    <CREATE_HIGHLIGHT_NODE>True</CREATE_HIGHLIGHT_NODE>
+	</UseTemplate>
+
+	<!-- ::: COMPASS ::: -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_Dial_Compass_Template">
+	</UseTemplate>
+    </Component>
+
+    <!-- ::: G5 PFD ::: -->
+    <Component ID="bagoluC172_hz2" Node="MFD_G5_1">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_HZG5,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_G5_PFD">
+	<UseTemplate Name="ASOBO_AS5_Template">
+	    <ID>1</ID>
+	    <CIRCUIT_ID>38</CIRCUIT_ID>
+	    <POTENTIOMETER>10</POTENTIOMETER>
+	    <POTENTIOMETER_SCREEN>10</POTENTIOMETER_SCREEN>
+	</UseTemplate>
+    </Component>
+
+    <!-- ::: G5 MFD ::: -->
+    <Component ID="bagoluC172_fdG5_1" Node="MFD_G5_2">
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_FDG5,bool)</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_G5_MFD">
+	<UseTemplate Name="ASOBO_AS5_Template">
+	    <ID>2</ID>
+	    <CIRCUIT_ID>39</CIRCUIT_ID>
+	    <POTENTIOMETER>10</POTENTIOMETER>
+	    <POTENTIOMETER_SCREEN>10</POTENTIOMETER_SCREEN>
+	</UseTemplate>
+    </Component>
+
+    <!-- AVIONICS VISIBILITY ########################### -->
+    <Component ID="bagoluC172_radiostacknav1" Node="BAGOLUC172_RS_nav1"> <!-- nav gauges -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 0 &gt;</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostackanim0" Node="BAGOLUC172_RS_radios0"> <!-- radio unit placement -->
+	<UseTemplate Name = "ASOBO_GT_Anim_Code">
+	    <ANIM_NAME>BAGOLU172_RS_anim</ANIM_NAME>
+	    <ANIM_LENGTH>6</ANIM_LENGTH>
+	    <ANIM_CODE>(L:BAGOLUC172_RADIOSTACK,number)</ANIM_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack0" Node="BAGOLUC172_RS_radios0"> <!-- comm panel -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 4 &lt;</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack1" Node="BAGOLUC172_RS_radios1"> <!-- com2, xpndr -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 4 &lt;</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack2" Node="BAGOLUC172_RS_radios2"> <!-- dme -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 1 == (L:BAGOLUC172_RADIOSTACK,number) 3 == or</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack3" Node="BAGOLUC172_RS_radios3"> <!-- btn nav1/gps -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 1 == (L:BAGOLUC172_RADIOSTACK,number) 2 == or</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack4" Node="BAGOLUC172_RS_radios4"> <!-- adf, ap -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 0 &gt;</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack5" Node="BAGOLUC172_RS_radios5"> <!-- com1 -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 3 &lt;</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack6" Node="BAGOLUC172_RS_kln90b"> <!-- kln90b -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 2 ==</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack7" Node="BAGOLUC172_RS_g430"> <!-- gns430 -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 3 ==</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack8" Node="BAGOLUC172_RS_tds1"> <!-- tds750 -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 4 ==</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <Component ID="bagoluC172_radiostack9" Node="BAGOLUC172_RS_pms1"> <!-- pms750 -->
+	<UseTemplate Name="ASOBO_GT_Visibility_Code">
+	    <VISIBILITY_CODE>(L:BAGOLUC172_RADIOSTACK,number) 5 ==</VISIBILITY_CODE>
+	</UseTemplate>
+    </Component>
+    <!-- AVIONICS ########################### -->
+    <Component ID="AVIONICS">
+	<!-- Comnav 1 Radio -->
+	<UseTemplate Name="ASOBO_NAVCOM_Simple_Radio_Template">
+	    <ID>1</ID>
+	    <EMISSIVE_POTENTIOMETER>3</EMISSIVE_POTENTIOMETER>
+	  </UseTemplate>
+	  <!-- Comnav 2 Radio -->
+	<UseTemplate Name="ASOBO_NAVCOM_Simple_Radio_Template">
+	    <ID>2</ID>
+	    <EMISSIVE_POTENTIOMETER>3</EMISSIVE_POTENTIOMETER>
+	  </UseTemplate>    
+	<!-- KT 76 Transponder -->
+	<UseTemplate Name="ASOBO_Transponder_AS76C_Template">
+	    <ID>1</ID>
+	    <EMISSIVE_POTENTIOMETER>3</EMISSIVE_POTENTIOMETER>
+	    <BUTTON_EMISSIVE_FACTOR>0.7</BUTTON_EMISSIVE_FACTOR>
+	</UseTemplate>
+	<!-- Audio Panel -->
+	<UseTemplate Name="Custom_Audio_Panel_Pushbutton_Template">
+	    <EMISSIVE_POTENTIOMETER>3</EMISSIVE_POTENTIOMETER>
+	</UseTemplate>
+	<!-- Autopilot -->
+	<UseTemplate Name="ASOBO_KAP140_Template">
+	    <ID>1</ID>
+	    <FAILURE>(A:CIRCUIT ON:33, Bool)</FAILURE>
+	    <CIRCUIT_INDEX>33</CIRCUIT_INDEX>
+	    <BUS_INDEX>2</BUS_INDEX>
+	    <NAV_INDEX>1</NAV_INDEX>
+	    <COM_INDEX>1</COM_INDEX>
+	</UseTemplate>
+	<!-- CDI 1 & 2 -->
+	<Component ID="INSTRUMENTS_CDI1">
+	    <UseTemplate Name="ASOBO_INSTRUMENT_CDI_Template">
+		<ID>1</ID>
+		<CIRCUIT_ID>27</CIRCUIT_ID>
+		<EMISSIVE_GPS_CODE>(A:GPS DRIVES NAV1, Bool) (A:CIRCUIT ON:27, Bool) and</EMISSIVE_GPS_CODE>
+		<EMISSIVE_NAV_CODE>0</EMISSIVE_NAV_CODE>
+		<EMISSIVE_VLOC_CODE>(A:NAV HAS NAV:1, Bool) (A:GPS DRIVES NAV1, Bool) not (A:CIRCUIT ON:27, Bool) and and</EMISSIVE_VLOC_CODE>
+		<FLAG_TO_CODE>(A:NAV TOFROM:1, Enum) 1 == (A:GPS DRIVES NAV1, Bool) not (A:CIRCUIT ON:27, Bool) and and</FLAG_TO_CODE>
+		<FLAG_FROM_CODE>(A:NAV TOFROM:1, Enum) 2 == (A:GPS DRIVES NAV1, Bool) not (A:CIRCUIT ON:27, Bool) and and</FLAG_FROM_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="INSTRUMENTS_CDI2">
+	    <UseTemplate Name="ASOBO_INSTRUMENT_CDI_Template">
+		<ID>2</ID>
+		<CIRCUIT_ID>29</CIRCUIT_ID>
+		<GPS_DRIVES_NAV_SIMVAR>0</GPS_DRIVES_NAV_SIMVAR>
+		<EMISSIVE_NAV_CODE>0</EMISSIVE_NAV_CODE>
+		<EMISSIVE_VLOC_CODE>(A:NAV HAS NAV:2, Bool) (A:CIRCUIT ON:29, Bool) and</EMISSIVE_VLOC_CODE>
+		<FLAG_TO_CODE>(A:NAV TOFROM:2, Enum) 1 == (A:CIRCUIT ON:29, Bool) and</FLAG_TO_CODE>
+		<FLAG_FROM_CODE>(A:NAV TOFROM:2, Enum) 2 == (A:CIRCUIT ON:29, Bool) and</FLAG_FROM_CODE>
+	    </UseTemplate>
+	</Component>
+	<!-- GPS/NAV1 switch -->
+	<UseTemplate Name="ASOBO_GT_Component_Switch">
+	    <NODE_ID>GPS_NAV_Switch</NODE_ID>
+	    <ANIM_NAME>GPS_NAV_Switch</ANIM_NAME>
+	    <ANIM_SIMVAR>GPS DRIVES NAV1</ANIM_SIMVAR>
+	    <EVENTID>TOGGLE_GPS_DRIVES_NAV1</EVENTID>
+	</UseTemplate>
+	<!-- HSI -->
+	<Component ID="bagoluC172_fdhsi1" Node="INSTRUMENT_HSI_Root">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		<VISIBILITY_CODE>(L:BAGOLUC172_FDHSI,bool)</VISIBILITY_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="HSI">
+	    <UseTemplate Name="ASOBO_GT_Anim_Code">
+		<ANIM_NAME>INSTRUMENT_HSI_Heading_Cylinder</ANIM_NAME>
+		<ANIM_LENGTH>360</ANIM_LENGTH>
+		<ANIM_WRAP>TRUE</ANIM_WRAP>
+		<ANIM_CODE>(A:PLANE HEADING DEGREES GYRO:1, degrees)</ANIM_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name = "ASOBO_GT_Anim_Code">
+		<ANIM_NAME>INSTRUMENT_HSI_Course_Rotate</ANIM_NAME>
+		<ANIM_LENGTH>360</ANIM_LENGTH>
+		<ANIM_WRAP>TRUE</ANIM_WRAP>
+		<ANIM_SIMVAR_UNITS>degrees</ANIM_SIMVAR_UNITS>
+		<ANIM_CODE>
+		    (A:CIRCUIT AVIONICS ON, Bool) 
+		    if{ 
+			    (A:NAV OBS:1, degrees)
+		    } els{
+			    0
+		    }
+		</ANIM_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name = "ASOBO_GT_Anim_Code">
+		<ANIM_NAME>INSTRUMENT_HSI_Course_Needle_1</ANIM_NAME>
+		<ANIM_LENGTH>254</ANIM_LENGTH>
+		<ANIM_CODE>
+		    (A:CIRCUIT AVIONICS ON, Bool)
+		    if{
+			(A:GPS DRIVES NAV1, Bool)
+			if{ 
+			    (A:HSI CDI NEEDLE, Number) 127 +
+			} els{
+			    (A:NAV HAS NAV:1, Bool)
+			    if{
+				(A:NAV CDI:1, Number) 127 +
+			    } els{
+			    	127
+			    }
+			}
+		    } els{
+			127
+		    }
+		</ANIM_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name = "ASOBO_GT_Anim_Code">
+		<ANIM_NAME>INSTRUMENT_HSI_Needle_Glide</ANIM_NAME>
+		<ANIM_LENGTH>238</ANIM_LENGTH>
+		<ANIM_CODE>
+		    (A:CIRCUIT AVIONICS ON, Bool)
+		    if {
+			(A:GPS DRIVES NAV1, Bool)
+			if {
+			    (A:HSI GSI NEEDLE VALID:1, Bool)
+			    if{ 
+				(A:HSI GSI NEEDLE:1, number) 119 +
+			    } els{
+				0
+			    }
+			} els{
+			    (A:NAV GS FLAG:1, bool) and (A:NAV HAS GLIDE SLOPE:1, Bool) and
+			    if{ 
+				(A:HSI GSI NEEDLE:1, number) 119 +
+			    } els{
+				0
+			    }
+			}
+		    } els{
+			0
+		    }
+		</ANIM_CODE>
+	    </UseTemplate>	
+	    <UseTemplate Name = "ASOBO_GT_Anim_Code">
+		<ANIM_NAME>INSTRUMENT_HSI_Needle_Heading_Bug</ANIM_NAME>
+		<ANIM_LENGTH>360</ANIM_LENGTH>
+		<ANIM_WRAP>TRUE</ANIM_WRAP>
+		<ANIM_LAG>200</ANIM_LAG>
+		<ANIM_CODE>(A:AUTOPILOT HEADING LOCK DIR, degrees)</ANIM_CODE>
+	    </UseTemplate>	
+	    <Component ID="HSI_HEADING_KNOB">
+		<Parameters Type="Default">
+		    <WWISE_PREFIX>hdg</WWISE_PREFIX>
+		    <HDG_ID>1</HDG_ID>
+		    <TT_DESCRIPTION_ID>@TT_Package.INSTRUMENT_KNOB_HEADING_BUG_ACTION</TT_DESCRIPTION_ID>
+		    <TOOLTIP_TITLE>@TT_Package.INSTRUMENT_KNOB_HEADING_BUG_TITLE</TOOLTIP_TITLE>
+		    <THRESHOLD_INPUT>0.00005</THRESHOLD_INPUT>
+		    <THRESHOLD_MOUSE>0.001</THRESHOLD_MOUSE>
+		    <HEADING_KNOB_ANIM_NAME>INSTRUMENT_HSI_Knob_Heading_Bug_1</HEADING_KNOB_ANIM_NAME>
+		    <HEADING_KNOB_NODE_ID>INSTRUMENT_HSI_Knob_Heading_Bug_1</HEADING_KNOB_NODE_ID>
+		</Parameters>
+		<UseTemplate Name="ASOBO_INSTRUMENT_Base_Template">
+		    <ANIM_NAME>INSTRUMENT_HSI_Knob_Heading_Bug_1</ANIM_NAME>
+		    <NODE_ID>INSTRUMENT_HSI_Knob_Heading_Bug_1</NODE_ID>
+		    <IE_NAME>Heading_Bug</IE_NAME>
+		    <INTERACTION_TYPE>Knob</INTERACTION_TYPE>
+		    <IS_INFINITE>True</IS_INFINITE>
+		    <SET_STATE_EXTERNAL>#HDG_ID# p0 dnor 360 / @16k * (&gt;K:2:AP_HEADING_BUG_SET_EX1)</SET_STATE_EXTERNAL>
+		    <CLAMP_VALUE>dnor</CLAMP_VALUE>
+		    <GET_STATE_EXTERNAL>(A:AUTOPILOT HEADING LOCK DIR:#HDG_ID#, degrees)</GET_STATE_EXTERNAL>
+		    <SIMVAR_TO_WATCH_0>AUTOPILOT HEADING LOCK DIR:#HDG_ID#</SIMVAR_TO_WATCH_0>
+		    <FORMAT_VALUE>'%d°' @sprintf</FORMAT_VALUE>
+		    <STATE_TO_POS_EXTERNAL>3.6 /</STATE_TO_POS_EXTERNAL>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="HSI_COURSE_KNOB" Node="INSTRUMENT_HSI_Knob_Course_1">
+		<Parameters Type="Default">
+		    <COURSE_KNOB_ANIM_NAME>INSTRUMENT_HSI_Knob_Course_1</COURSE_KNOB_ANIM_NAME>
+		    <TOOLTIP_COURSE_TITLE>@TT_Package.AUTOPILOT_KNOB_COURSE_TITLE</TOOLTIP_COURSE_TITLE>
+		    <ID>1</ID>
+		</Parameters>
+		<Parameters Type="Override">
+		    <TOOLTIP_TITLE>Course Bug</TOOLTIP_TITLE>
+		    <TOOLTIP_ENTRY_0>INSTRUMENT_Course_#ID#</TOOLTIP_ENTRY_0>
+		</Parameters>
+		<UseInputEvent ID="INSTRUMENT">
+		    <CRS_ID>1</CRS_ID>
+		    <ON_AFTER_INC_EXTERNAL_CODE>(O:_KnobAnimVar) 10 + dnor (&gt;O:_KnobAnimVar)</ON_AFTER_INC_EXTERNAL_CODE>
+		    <ON_AFTER_DEC_EXTERNAL_CODE>(O:_KnobAnimVar) 10 - dnor (&gt;O:_KnobAnimVar)</ON_AFTER_DEC_EXTERNAL_CODE>
+		</UseInputEvent> -->
+		<UseTemplate Name="ASOBO_GT_Knob_Infinite">
+		    <ANIM_NAME>INSTRUMENT_HSI_Knob_Course_1</ANIM_NAME>
+		    <CLOCKWISE_CODE_DEFAULT_IM>1 (&gt;B:INSTRUMENT_Course_1_Inc) 1 (&gt;K:VOR1_OBI_INC)</CLOCKWISE_CODE_DEFAULT_IM>
+		    <ANTICLOCKWISE_CODE_DEFAULT_IM>1 (&gt;B:INSTRUMENT_Course_1_Dec) 1 (&gt;K:VOR1_OBI_DEC)</ANTICLOCKWISE_CODE_DEFAULT_IM>
+		    <CLOCKWISE_CODE_DRAG_IM>1 (&gt;B:INSTRUMENT_Course_1_Inc) 1 (&gt;K:VOR1_OBI_INC)</CLOCKWISE_CODE_DRAG_IM>
+		    <ANTICLOCKWISE_CODE_DRAG_IM>1 (&gt;B:INSTRUMENT_Course_1_Dec) 1 (&gt;K:VOR1_OBI_DEC)</ANTICLOCKWISE_CODE_DRAG_IM>
+		</UseTemplate>
+	    </Component>
+	</Component>
+	<!-- KR 87 ADF receiver -->
+	<UseTemplate Name="ASOBO_INSTRUMENT_ADF_Template">
+	    <ID>1</ID>
+	    <FAILURE>(A:CIRCUIT ON:31, Bool)</FAILURE>
+	    <CIRCUIT_ID>31</CIRCUIT_ID>
+	    <INIT_VALUE>0</INIT_VALUE>
+	    <EMISSIVE_POTENTIOMETER>3</EMISSIVE_POTENTIOMETER>
+	    <BUTTON_EMISSIVE_FACTOR>0.7</BUTTON_EMISSIVE_FACTOR>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_INSTRUMENT_Needle_ADF_Template">
+	    <ADF_KNOB/>
+	</UseTemplate>
+	<!-- KN 62A DME -->
+	<Component ID="DME">
+	    <Component ID="DME_MODE" Node="DME_Switch_MODE_Clk_1">
+		<UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Code">
+		     <!-- toggle between 3 values -->
+		    <LEFT_SINGLE_CODE>(L:DME_MODE, Number) 1 + 3 % (&gt;L:DME_MODE)</LEFT_SINGLE_CODE>
+		    <EVENTID/>
+		</UseTemplate>
+		<UseTemplate Name="ASOBO_GT_Anim">
+		    <ANIM_NAME>DME_Switch_MODE</ANIM_NAME>
+		    <ANIM_CODE>(L:DME_MODE, Number) 50 *</ANIM_CODE>
+		    <ANIM_LENGTH>100</ANIM_LENGTH>
+		</UseTemplate>    
+		<UseTemplate Name = "ASOBO_GT_AnimTriggers_SoundEvent">
+		    <ANIM_NAME>DME_Switch_MODE</ANIM_NAME>
+		    <WWISE_EVENT>button_switch_generic</WWISE_EVENT>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="DME_POWER" Node="DME_Switch_OFF_Clk_1">
+		<Update Once="True" InteractionModel="ALL">
+		    1 (&gt;L:DME_CIRCUIT)
+		</Update>
+		<UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Code">
+		    <LEFT_SINGLE_CODE>(L:DME_CIRCUIT, bool) ! (&gt;L:DME_CIRCUIT)</LEFT_SINGLE_CODE>
+		    <EVENTID/>
+		</UseTemplate>
+		<UseTemplate Name="ASOBO_GT_Anim">
+		    <ANIM_NAME>DME_Switch_OFF</ANIM_NAME>
+		    <ANIM_CODE>(L:DME_CIRCUIT, bool) 100 *</ANIM_CODE>
+		    <ANIM_LENGTH>100</ANIM_LENGTH>
+		</UseTemplate>
+		<UseTemplate Name = "ASOBO_GT_AnimTriggers_SoundEvent">
+		    <ANIM_NAME>DME_Switch_OFF</ANIM_NAME>
+		    <WWISE_EVENT>button_switch_generic</WWISE_EVENT>
+		</UseTemplate>
+	    </Component>
+	</Component>
+
+	<!-- GPS PMS GTN750 -->
+	<Component ID="GTN750_Vol" Node="GTN750_Vol">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+		<ANIM_NAME_KNOB>GTN750_Vol</ANIM_NAME_KNOB>
+		<ANIM_NAME_PUSH>GTN750_VolPush</ANIM_NAME_PUSH>
+		<CLOCKWISE_CODE>(&gt;H:GTN750_VolInc)</CLOCKWISE_CODE>
+		<ANTICLOCKWISE_CODE>(&gt;H:GTN750_VolDec)</ANTICLOCKWISE_CODE>
+		<LEFT_SINGLE_CODE>(&gt;H:GTN750_VolPush)</LEFT_SINGLE_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN750_KnobSmall" Node="GTN750_KnobSmall">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+		<ANIM_NAME_KNOB>GTN750_KnobSmall</ANIM_NAME_KNOB>
+		<ANIM_NAME_PUSH>GTN750_KnobSmallPush</ANIM_NAME_PUSH>
+		<CLOCKWISE_CODE>(&gt;H:GTN750_KnobSmallInc)</CLOCKWISE_CODE>
+		<ANTICLOCKWISE_CODE>(&gt;H:GTN750_KnobSmallDec)</ANTICLOCKWISE_CODE>
+		<SHORT_CLICK_CODE>(&gt;H:GTN750_KnobPushLong)</SHORT_CLICK_CODE>
+		<LONG_CLICK_CODE>(&gt;H:GTN750_HomePush)</LONG_CLICK_CODE>
+		<LONG_CLICK_TIME>1</LONG_CLICK_TIME>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN750_KnobLarge" Node="GTN750_KnobLarge">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite">
+		<ANIM_NAME>GTN750_KnobLarge</ANIM_NAME>
+		<CLOCKWISE_CODE>(&gt;H:GTN750_KnobLargeInc)</CLOCKWISE_CODE>
+		<ANTICLOCKWISE_CODE>(&gt;H:GTN750_KnobLargeDec)</ANTICLOCKWISE_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN750_HomePush" Node="GTN750_HomePush">
+	    <UseTemplate Name="ASOBO_GT_Push_Button_Timed">
+		<ANIM_NAME>GTN750_HomePush</ANIM_NAME>
+		<SHORT_CLICK_CODE>(&gt;H:GTN750_HomePush)</SHORT_CLICK_CODE>
+		<LONG_CLICK_CODE>(&gt;H:GTN750_HomePushLong)</LONG_CLICK_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN750_DirectToPush" Node="GTN750_DirectToPush">
+	    <UseTemplate Name="ASOBO_GT_Push_Button">
+		<ANIM_NAME>GTN750_DirectToPush</ANIM_NAME>
+		<LEFT_SINGLE_CODE>(&gt;H:GTN750_DirectToPush)</LEFT_SINGLE_CODE>
+	    </UseTemplate>
+	</Component>
+	<!-- GPS PMS GTN650 -->
+	<Component ID="GTN650_Vol" Node="GTN650_Vol">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+		<ANIM_NAME_KNOB>GTN650_Vol</ANIM_NAME_KNOB>
+		<ANIM_NAME_PUSH>GTN650_VolPush</ANIM_NAME_PUSH>
+		<CLOCKWISE_CODE>(&gt;H:GTN650_2_VolInc)</CLOCKWISE_CODE>
+		<ANTICLOCKWISE_CODE>(&gt;H:GTN650_2_VolDec)</ANTICLOCKWISE_CODE>
+		<LEFT_SINGLE_CODE>(&gt;H:GTN650_2_VolPush)</LEFT_SINGLE_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN650_KnobSmall" Node="GTN650_KnobSmall">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+		<ANIM_NAME_KNOB>GTN650_KnobSmall</ANIM_NAME_KNOB>
+		<ANIM_NAME_PUSH>GTN650_KnobSmallPush</ANIM_NAME_PUSH>
+		<CLOCKWISE_CODE>(&gt;H:GTN650_2_KnobSmallInc)</CLOCKWISE_CODE>
+		<ANTICLOCKWISE_CODE>(&gt;H:GTN650_2_KnobSmallDec)</ANTICLOCKWISE_CODE>
+		<SHORT_CLICK_CODE>(&gt;H:GTN650_2_KnobPushLong)</SHORT_CLICK_CODE>
+		<LONG_CLICK_CODE>(&gt;H:GTN650_2_HomePush)</LONG_CLICK_CODE>
+		<LONG_CLICK_TIME>1</LONG_CLICK_TIME>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN650_KnobLarge" Node="GTN650_KnobLarge">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite">
+		<ANIM_NAME>GTN650_KnobLarge</ANIM_NAME>
+		<CLOCKWISE_CODE>(&gt;H:GTN650_2_KnobLargeInc)</CLOCKWISE_CODE>
+		<ANTICLOCKWISE_CODE>(&gt;H:GTN650_2_KnobLargeDec)</ANTICLOCKWISE_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN650_HomePush" Node="GTN650_HomePush">
+	    <UseTemplate Name="ASOBO_GT_Push_Button_Timed">
+		<ANIM_NAME>GTN650_HomePush</ANIM_NAME>
+		<SHORT_CLICK_CODE>(&gt;H:GTN650_2_HomePush)</SHORT_CLICK_CODE>
+		<LONG_CLICK_CODE>(&gt;H:GTN650_2_HomePushLong)</LONG_CLICK_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="GTN650_DirectToPush" Node="GTN650_DirectToPush">
+	    <UseTemplate Name="ASOBO_GT_Push_Button">
+		<ANIM_NAME>GTN650_DirectToPush</ANIM_NAME>
+		<LEFT_SINGLE_CODE>(&gt;H:GTN650_2_DirectToPush)</LEFT_SINGLE_CODE>
+	    </UseTemplate>
+	</Component>
+	<!-- TDS GTNXI 750 U1 -->
+	<Component ID="TDSGTNXI750U1_KnobSmall" Node="TDSGTNXI_750U1_smallknob">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+	    <ANIM_NAME_KNOB>TDSGTNXI750U1_KnobSmall</ANIM_NAME_KNOB>
+	    <ANIM_NAME_PUSH>TDSGTNXI750U1_KnobSmallPush</ANIM_NAME_PUSH>
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.3</NORMALIZED_TIME_2>
+	    <CLOCKWISE_CODE>1 (&gt;L:TDSGTNXI750U1_LKnobInc,bool)</CLOCKWISE_CODE>
+	    <ANTICLOCKWISE_CODE>1 (&gt;L:TDSGTNXI750U1_LKnobDec,bool)</ANTICLOCKWISE_CODE>
+	    <COUNT>36</COUNT>
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI750U1_LKnobCRSR,bool)</LEFT_SINGLE_CODE>
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI750U1_LKnobCRSR,bool)</LEFT_LEAVE_CODE>     
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI750U1_KnobInner" Node="TDSGTNXI_750U1_inknob">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+	    <ANIM_NAME_KNOB>TDSGTNXI750U1_KnobInner</ANIM_NAME_KNOB>
+	    <ANIM_NAME_PUSH>TDSGTNXI750U1_KnobInnerPush</ANIM_NAME_PUSH>
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.3</NORMALIZED_TIME_2>
+	    <CLOCKWISE_CODE>1 (&gt;L:TDSGTNXI750U1_RKnobInnerInc,bool)</CLOCKWISE_CODE>
+	    <ANTICLOCKWISE_CODE>1 (&gt;L:TDSGTNXI750U1_RKnobInnerDec,bool)</ANTICLOCKWISE_CODE>
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI750U1_RKnobCRSR,bool)</LEFT_SINGLE_CODE>
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI750U1_RKnobCRSR,bool)</LEFT_LEAVE_CODE> 
+	    <COUNT>36</COUNT>
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI750U1_KnobOuter" Node="TDSGTNXI_750U1_outknob">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite">
+	    <ANIM_NAME>TDSGTNXI750U1_KnobOuter</ANIM_NAME>
+	    <CLOCKWISE_CODE>1 (&gt;L:TDSGTNXI750U1_RKnobOuterInc,bool)</CLOCKWISE_CODE>
+	    <ANTICLOCKWISE_CODE>1 (&gt;L:TDSGTNXI750U1_RKnobOuterDec,bool)</ANTICLOCKWISE_CODE>
+	    <COUNT>36</COUNT>
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI750U1_HomePush" Node="TDSGTNXI_750U1_Home">
+	    <UseTemplate Name="ASOBO_GT_Push_Button_Timed">
+	    <ANIM_NAME>TDSGTNXI750U1_HomePush</ANIM_NAME>	
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI750U1_HomeKey,bool)</LEFT_SINGLE_CODE>  
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI750U1_HomeKey,bool)</LEFT_LEAVE_CODE>     
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.5</NORMALIZED_TIME_2>
+	    </UseTemplate>
+	    <UseTemplate Name="Radio_emissive_template">
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI750U1_DirectToPush" Node="TDSGTNXI_750U1_Direct_To">
+	    <UseTemplate Name="ASOBO_GT_Push_Button">
+	    <ANIM_NAME>TDSGTNXI750U1_DirectTo_Push</ANIM_NAME>
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI750U1_DTOKey,bool)</LEFT_SINGLE_CODE>  
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI750U1_DTOKey,bool)</LEFT_LEAVE_CODE>     
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.5</NORMALIZED_TIME_2>
+	    </UseTemplate>
+	    <UseTemplate Name="Radio_emissive_template">
+	    </UseTemplate>
+	</Component>
+	<!-- TDS GTNXI 650 U2 -->
+	<Component ID="TDSGTNXI650U2_KnobSmall" Node="TDSGTNXI_650U2_smallknob">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+	    <ANIM_NAME_KNOB>TDSGTNXI650U2_KnobSmall</ANIM_NAME_KNOB>
+	    <ANIM_NAME_PUSH>TDSGTNXI650U2_KnobSmallPush</ANIM_NAME_PUSH>
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.3</NORMALIZED_TIME_2>
+	    <CLOCKWISE_CODE>1 (&gt;L:TDSGTNXI650U2_LKnobInc,bool)</CLOCKWISE_CODE>
+	    <ANTICLOCKWISE_CODE>1 (&gt;L:TDSGTNXI650U2_LKnobDec,bool)</ANTICLOCKWISE_CODE>
+	    <COUNT>36</COUNT>
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI650U2_LKnobCRSR,bool)</LEFT_SINGLE_CODE>
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI650U2_LKnobCRSR,bool)</LEFT_LEAVE_CODE>     
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI650U2_KnobInner" Node="TDSGTNXI_650U2_inknob">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push_Timed">
+	    <ANIM_NAME_KNOB>TDSGTNXI650U2_KnobInner</ANIM_NAME_KNOB>
+	    <ANIM_NAME_PUSH>TDSGTNXI650U2_KnobInnerPush</ANIM_NAME_PUSH>
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.3</NORMALIZED_TIME_2>
+	    <CLOCKWISE_CODE>1 (&gt;L:TDSGTNXI650U2_RKnobInnerInc,bool)</CLOCKWISE_CODE>
+	    <ANTICLOCKWISE_CODE>1 (&gt;L:TDSGTNXI650U2_RKnobInnerDec,bool)</ANTICLOCKWISE_CODE>
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI650U2_RKnobCRSR,bool)</LEFT_SINGLE_CODE>
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI650U2_RKnobCRSR,bool)</LEFT_LEAVE_CODE> 
+	    <COUNT>36</COUNT>
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI650U2_KnobOuter" Node="TDSGTNXI_650U2_outknob">
+	    <UseTemplate Name="ASOBO_GT_Knob_Infinite">
+	    <ANIM_NAME>TDSGTNXI650U2_KnobOuter</ANIM_NAME>
+	    <CLOCKWISE_CODE>1 (&gt;L:TDSGTNXI650U2_RKnobOuterInc,bool)</CLOCKWISE_CODE>
+	    <ANTICLOCKWISE_CODE>1 (&gt;L:TDSGTNXI650U2_RKnobOuterDec,bool)</ANTICLOCKWISE_CODE>
+	    <COUNT>36</COUNT>
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI650U2_HomePush" Node="TDSGTNXI_650U2_Home">
+	    <UseTemplate Name="ASOBO_GT_Push_Button_Timed">
+	    <ANIM_NAME>TDSGTNXI650U2_HomePush</ANIM_NAME>	
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI650U2_HomeKey,bool)</LEFT_SINGLE_CODE>  
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI650U2_HomeKey,bool)</LEFT_LEAVE_CODE>     
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.5</NORMALIZED_TIME_2>
+	    </UseTemplate>
+	    <UseTemplate Name="Radio_emissive_template">
+	    </UseTemplate>
+	</Component>
+	<Component ID="TDSGTNXI650U2_DirectToPush" Node="TDSGTNXI_650U2_Direct_To">
+	    <UseTemplate Name="ASOBO_GT_Push_Button">
+	    <ANIM_NAME>TDSGTNXI650U2_DirectTo_Push</ANIM_NAME>
+	    <LEFT_SINGLE_CODE>1 (&gt;L:TDSGTNXI650U2_DTOKey,bool)</LEFT_SINGLE_CODE>  
+	    <LEFT_LEAVE_CODE>0 (&gt;L:TDSGTNXI650U2_DTOKey,bool)</LEFT_LEAVE_CODE>     
+	    <NORMALIZED_TIME_1>0.1</NORMALIZED_TIME_1>
+	    <NORMALIZED_TIME_2>0.5</NORMALIZED_TIME_2>
+	    </UseTemplate>
+	    <UseTemplate Name="Radio_emissive_template">
+	    </UseTemplate>
+	</Component>
+	<!-- GPS G430-->
+	<Component ID="AS430">
+	    <UseTemplate Name="ASOBO_AS430_Template">
+		<DIMMING_FACTOR>0.5</DIMMING_FACTOR>
+		<POTENTIOMETER>3</POTENTIOMETER>
+		<FAILURE>(A:CIRCUIT ON:40, Bool)</FAILURE>
+		<CIRCUIT_ID>40</CIRCUIT_ID>
+	    </UseTemplate>
+	</Component>
+	<!-- GPS KLN90B -->
+	<Component ID="KLN90B">
+	    <Component ID="KLN_90B_Btn_CSR_L" Node="KLN_90B_Btn_CSR_L">
+		<UseTemplate Name="ASOBO_GT_Push_Button">
+		    <ANIM_NAME>KLN_90B_Btn_CSR_L</ANIM_NAME>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_LeftCursor_Toggle)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Btn_CSR_R" Node="KLN_90B_Btn_CSR_R">
+		<UseTemplate Name="ASOBO_GT_Push_Button">
+		    <ANIM_NAME>KLN_90B_Btn_CSR_R</ANIM_NAME>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_RightCursor_Toggle)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>			
+	    <Component ID="KLN_90B_Btn_MSG" Node="KLN_90B_Btn_MSG">
+		<UseTemplate Name="ASOBO_GT_Push_Button">
+		    <ANIM_NAME>KLN_90B_Btn_MSG</ANIM_NAME>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_MSG_Push)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Btn_ALT" Node="KLN_90B_Btn_ALT">
+		<UseTemplate Name="ASOBO_GT_Push_Button">
+		    <ANIM_NAME>KLN_90B_Btn_ALT</ANIM_NAME>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_ALT_Push)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Btn_D" Node="KLN_90B_Btn_D">
+		<UseTemplate Name="ASOBO_GT_Push_Button">
+		    <ANIM_NAME>KLN_90B_Btn_D</ANIM_NAME>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_DCT_Push)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Btn_CLR" Node="KLN_90B_Btn_CLR">
+		<UseTemplate Name="ASOBO_GT_Push_Button">
+		    <ANIM_NAME>KLN_90B_Btn_CLR</ANIM_NAME>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_CLR_Push)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>			
+	    <Component ID="KLN_90B_Btn_ENT" Node="KLN_90B_Btn_ENT">
+		<UseTemplate Name="ASOBO_GT_Push_Button">
+		    <ANIM_NAME>KLN_90B_Btn_ENT</ANIM_NAME>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_ENT_Push)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Knob_Outer_L" Node="KLN_90B_Knob_Outer_L">
+		<UseTemplate Name="ASOBO_GT_Knob_Infinite">
+		    <ANIM_NAME>KLN_90B_Knob_Outer_L</ANIM_NAME>
+		    <CLOCKWISE_CODE>(&gt;H:KLN90B_LeftLargeKnob_Right)</CLOCKWISE_CODE>
+		    <ANTICLOCKWISE_CODE>(&gt;H:KLN90B_LeftLargeKnob_Left)</ANTICLOCKWISE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Knob_Inner_L" Node="KLN_90B_Knob_Inner_L">
+		<UseTemplate Name="ASOBO_GT_Knob_Infinite">
+		    <ANIM_NAME>KLN_90B_Knob_Inner_L</ANIM_NAME>
+		    <CLOCKWISE_CODE>(&gt;H:KLN90B_LeftSmallKnob_Right)</CLOCKWISE_CODE>
+		    <ANTICLOCKWISE_CODE>(&gt;H:KLN90B_LeftSmallKnob_Left)</ANTICLOCKWISE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Knob_Outer_R" Node="KLN_90B_Knob_Outer_R">
+		<UseTemplate Name="ASOBO_GT_Knob_Infinite">
+		    <ANIM_NAME>KLN_90B_Knob_Outer_R</ANIM_NAME>
+		    <CLOCKWISE_CODE>(&gt;H:KLN90B_RightLargeKnob_Right)</CLOCKWISE_CODE>
+		    <ANTICLOCKWISE_CODE>(&gt;H:KLN90B_RightLargeKnob_Left)</ANTICLOCKWISE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Knob_Inner_R" Node="KLN_90B_Knob_Inner_R">
+		<UseTemplate Name="ASOBO_GT_Knob_Infinite_Push">
+		    <ANIM_NAME_KNOB>KLN_90B_Knob_Inner_R</ANIM_NAME_KNOB>
+		    <ANIM_NAME_PUSH>KLN_90B_Knob_Pull_R</ANIM_NAME_PUSH>
+		    <OVERRIDE_PUSH_ANIM_CODE>(L:KLN90B_RightScan) 100 *</OVERRIDE_PUSH_ANIM_CODE>
+		    <CLOCKWISE_CODE>(&gt;H:KLN90B_RightSmallKnob_Right)</CLOCKWISE_CODE>
+		    <ANTICLOCKWISE_CODE>(&gt;H:KLN90B_RightSmallKnob_Left)</ANTICLOCKWISE_CODE>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_RightScan_Toggle)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="KLN_90B_Knob_BRT" Node="KLN_90B_Knob_BRT">
+		<UseTemplate Name="ASOBO_GT_Knob_Infinite_Push">
+		    <ANIM_NAME_KNOB>KLN_90B_Knob_BRT</ANIM_NAME_KNOB>
+		    <ANIM_NAME_PUSH>KLN_90B_Push_BRT</ANIM_NAME_PUSH>
+		    <OVERRIDE_PUSH_ANIM_CODE>(L:KLN90B_Power) 100 *</OVERRIDE_PUSH_ANIM_CODE>
+		    <CLOCKWISE_CODE>(&gt;H:KLN90B_Brt_Inc)</CLOCKWISE_CODE>
+		    <ANTICLOCKWISE_CODE>(&gt;H:KLN90B_Brt_Dec)</ANTICLOCKWISE_CODE>
+		    <LEFT_SINGLE_CODE>(&gt;H:KLN90B_Power_Toggle)</LEFT_SINGLE_CODE>
+		</UseTemplate>
+	    </Component>
+	</Component>
+	<!-- AOA Indicator -->
+	<component ID="AOA_INDICATOR_GROUP">
+	    <Parameters>
+		<AOA_CODE>
+			(A:GROUND VELOCITY, Knots) 20 &gt; if{
+				(A:INCIDENCE ALPHA, Degrees) &lt; 50 * 
+				(A:CIRCUIT ON:37, Bool) * 
+				(L:BAGOLUC172_AOA_ENABLE,bool) *
+			} els{
+				0
+			}
+		</AOA_CODE>
+		<AOA_CODE2>
+			(A:INCIDENCE ALPHA, Degrees) &lt; 50 * 
+			(A:CIRCUIT ON:37, Bool) * 
+			(L:BAGOLUC172_AOA_ENABLE,bool) *
+		</AOA_CODE2>
+	    </Parameters>
+	    <Component ID="AOA1" Node="AOAbar001">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>1 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA2" Node="AOAbar002">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>2 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA3" Node="AOAbar003">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>3 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA4" Node="AOAbar004">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>4 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA5" Node="AOAbar005">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>5 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA6" Node="AOAbar006">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>6 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA7" Node="AOAbar007">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>7 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA8" Node="AOAbar008">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>8 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA9" Node="AOAbar009">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>9 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA10" Node="AOAbar010">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>10 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA11" Node="AOAbar011">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>180 #AOA_CODE#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="AOA00" Node="AOAbar000">
+		<UseTemplate Name="ASOBO_GT_Emissive_Gauge">
+		    <EMISSIVE_CODE>-30 #AOA_CODE2#</EMISSIVE_CODE>
+		</UseTemplate>
+	    </Component>
+	    <Component ID="bagoluC172_AOA_button1" Node="AOAbutton1">
+		<UseTemplate Name="ASOBO_GT_Switch_Code">
+		  <NODE_ID>AOAbutton1</NODE_ID>
+		  <LEFT_SINGLE_CODE>(L:BAGOLUC172_AOA_ENABLE,bool) ! (&gt;L:BAGOLUC172_AOA_ENABLE,bool)</LEFT_SINGLE_CODE>
+		  <TOOLTIPID>%((L:BAGOLUC172_AOA_ENABLE,bool))%{if}OFF%{else}ON%{end}</TOOLTIPID>
+		</UseTemplate>
+	    </Component>
+	</Component>
+	<!--
+	<Component ID="bagoluC172_AOA_button1" Node="AOAbutton1">
+	    <UseTemplate Name="ASOBO_ELECTRICAL_Switch_Breaker_Template">
+		<NODE_ID>AOAbutton1</NODE_ID>
+		<PART_ID>AOAbutton1</PART_ID>
+		<WWISE_EVENT_1>button_switch_metal</WWISE_EVENT_1>
+		<WWISE_EVENT_2>button_switch_metal</WWISE_EVENT_2>
+		<BUS_INDEX>2</BUS_INDEX>
+		<CIRCUIT_INDEX>37</CIRCUIT_INDEX>
+	    </UseTemplate>
+	</Component>
+	-->
+	<Component ID="bagoluC172_AOA_visible" Node="bagoluC172_AOA">
+	    <UseTemplate Name="ASOBO_GT_Visibility_Code">
+		<VISIBILITY_CODE>(L:BAGOLUC172_AOA_VISIBLE,bool)</VISIBILITY_CODE>
+	    </UseTemplate>
+	</Component>
+
+    </Component>
+
+    <!-- LIGHTING ########################### -->
+    <Component ID="LIGHTING_Panel">
+	<!-- Decals emissive -->
+	<Component ID="LIGHTING_Panel_Emissive">
+	    <DefaultTemplateParameters>
+		<POTENTIOMETER>3</POTENTIOMETER>
+		<FAILURE>(A:CIRCUIT ON:36, Bool)</FAILURE>
+		<NO_SIMVAR_LIGHT/>
+		<EMISSIVE_CODE>0.1</EMISSIVE_CODE> <!-- Intensity boost (dimming) -->
+	    </DefaultTemplateParameters>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		<NODE_ID>DECALS_Emissive1</NODE_ID>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		<NODE_ID>DECALS_Emissive2</NODE_ID>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		<NODE_ID>DECALS_Emissive3</NODE_ID>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		<NODE_ID>DECALS_Emissive4</NODE_ID>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		<NODE_ID>DECALS_Emissive_nav1-gps</NODE_ID>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		<NODE_ID>DECALS_Emissive_2levers</NODE_ID>
+	    </UseTemplate>	    
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		<NODE_ID>DECALS_Emissive_3levers</NODE_ID>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>Breakers</NODE_ID>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PANEL</NODE_ID>
+		    <EMISSIVE_CODE>0.1</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PANEL_Knob_Mic_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM1_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM1_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM2_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM2_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM3_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM3_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM4_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_COM4_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_ADF_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_ADF_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_DME_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_DME_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_MKR_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_MKR_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_NAV1_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_NAV2_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_NAV2_0</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUDIO_PUSH_NAV1_1</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>RADIOS_XPNDR</NODE_ID>
+		    <EMISSIVE_CODE>1</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>TRANSPONDER_Knob_1</NODE_ID>
+		    <EMISSIVE_CODE>1</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>COM_Push_Swap_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>NAV_Push_Swap_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>COM_Push_Swap_2</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>NAV_Push_Swap_2</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_Autopilot_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_Heading_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_Navigation_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_Approach_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_BackCourse_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_Altitude_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_VerticalSpeed_UP_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_VerticalSpeed_DOWN_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_VerticalSpeed_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AUTOPILOT_Push_FlightLevelChange_1</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Root</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Btn_CSR_L</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Btn_CSR_R</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Btn_MSG</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Btn_ALT</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Btn_D</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Btn_CLR</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>KLN_90B_Btn_ENT</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>AS430</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>TDSGTNXI_650U2_Home</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>TDSGTNXI_650U2_Direct_To</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>TDSGTNXI_750U1_Home</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>TDSGTNXI_750U1_Direct_To</NODE_ID>
+		    <EMISSIVE_CODE>0.7</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN650_vol_base</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN650_HomePush</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN650_DirectToPush</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN650_KnobLarge_base</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN750_vol_base</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN750_HomePush</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN750_DirectToPush</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>GTN750_KnobLarge_base</NODE_ID>
+		    <EMISSIVE_CODE>0.5</EMISSIVE_CODE>
+	    </UseTemplate>
+	    <Component ID="LIGHTING_Panel_Knobs_Emissive">
+		<UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>LIGHTING_Knob_Glareshield_b</NODE_ID>
+		</UseTemplate>
+		<UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>LIGHTING_Knob_Panel_b</NODE_ID>
+		</UseTemplate>
+		<UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+		    <NODE_ID>LIGHTING_Knob_Pedestal_b</NODE_ID>
+		</UseTemplate>
+	    </Component>
+	</Component>
+	<!-- PANEL1 : panel -->
+	<Component ID="LIGHTING_Knob_Panel" Node="LIGHTING_Knob_Panel_b">
+	    <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+		<WRAP>False</WRAP>
+	    <PART_ID>LIGHTING_Knob_Panel_b</PART_ID>
+		<ANIM_CODE>(L:BAGOLUC172_LIGHTPANEL1, bool)</ANIM_CODE>
+		<ANIM_NAME>LIGHTING_Knob_Panel_b</ANIM_NAME>
+		<ANIM_LENGTH>100</ANIM_LENGTH>
+		<ANTICLOCKWISE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL1, enum) -- 0 max (&gt;L:BAGOLUC172_LIGHTPANEL1, enum)
+		</ANTICLOCKWISE_CODE>
+		<CLOCKWISE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL1, enum) ++ 100 min (&gt;L:BAGOLUC172_LIGHTPANEL1, enum)
+		</CLOCKWISE_CODE>
+		<TOOLTIP_TITLE>@TT_Package.LIGHTING_KNOB_GLARESHIELD_TITLE</TOOLTIP_TITLE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_GT_Update">
+		<FREQUENCY>20</FREQUENCY>
+		<UPDATE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL1, enum) 1 (&gt;K:2:PANEL_LIGHTS_POWER_SETTING_SET)
+		    (L:BAGOLUC172_LIGHTPANEL1, enum) 0 != (>A:LIGHT PANEL:1, Bool)
+		</UPDATE_CODE>
+	    </UseTemplate>
+	</Component>	
+	<UseTemplate Name="ASOBO_LIGHTING_Panel_Emissive_Template">
+	    <NODE_ID>LIGHTING_panel_glareshield_emissive</NODE_ID>
+	    <USE_INTEGRATED_POWER_SETTING>True</USE_INTEGRATED_POWER_SETTING>
+	    <SIMVAR_INDEX>1</SIMVAR_INDEX>
+	</UseTemplate>
+	<!-- PANEL2 : Glareshield -->
+	<Component ID="LIGHTING_Knob_Potentiometer" Node="LIGHTING_Knob_Glareshield_b">
+	    <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+		<WRAP>False</WRAP>
+	    <PART_ID>LIGHTING_Knob_Glareshield_b</PART_ID>
+		<ANIM_CODE>(L:BAGOLUC172_LIGHTPANEL2, bool)</ANIM_CODE>
+		<ANIM_NAME>LIGHTING_Knob_Glareshield_b</ANIM_NAME>
+		<ANIM_LENGTH>100</ANIM_LENGTH>
+		<ANTICLOCKWISE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL2, enum) -- 0 max (&gt;L:BAGOLUC172_LIGHTPANEL2, enum)
+		</ANTICLOCKWISE_CODE>
+		<CLOCKWISE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL2, enum) ++ 100 min (&gt;L:BAGOLUC172_LIGHTPANEL2, enum)
+		</CLOCKWISE_CODE>
+		<TOOLTIP_TITLE>@TT_Package.AIRLINER_OVHD_KNOB_LIGHT_CKT_BKR_TITLE</TOOLTIP_TITLE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_GT_Update">
+		<FREQUENCY>20</FREQUENCY>
+		<UPDATE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL2, enum) 1 (&gt;K:2:GLARESHIELD_LIGHTS_POWER_SETTING_SET)
+		    (L:BAGOLUC172_LIGHTPANEL2, enum) 0 != (>A:LIGHT GLARESHIELD:1, Bool)
+		    (L:BAGOLUC172_LIGHTPANEL2, enum) (&gt;K:LIGHT_POTENTIOMETER_3_SET)
+		</UPDATE_CODE>
+	    </UseTemplate>
+	</Component>
+	<!-- PANEL3 : pedestal-->
+	<Component ID="LIGHTING_Knob_Pedestal" Node="LIGHTING_Knob_Pedestal_b">
+	    <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+		<WRAP>False</WRAP>
+	    <PART_ID>LIGHTING_Knob_Pedestal_b</PART_ID>
+		<ANIM_CODE>(L:BAGOLUC172_LIGHTPANEL3, bool)</ANIM_CODE>
+		<ANIM_NAME>LIGHTING_Knob_Pedestal_b</ANIM_NAME>
+		<ANIM_LENGTH>100</ANIM_LENGTH>
+		<ANTICLOCKWISE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL3, enum) -- 0 max (&gt;L:BAGOLUC172_LIGHTPANEL3, enum)
+		</ANTICLOCKWISE_CODE>
+		<CLOCKWISE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL3, enum) ++ 100 min (&gt;L:BAGOLUC172_LIGHTPANEL3, enum)
+		</CLOCKWISE_CODE>
+		<TOOLTIP_TITLE>@TT_Package.LIGHTING_KNOB_PEDESTAL_TITLE</TOOLTIP_TITLE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_GT_Update">
+		<FREQUENCY>20</FREQUENCY>
+		<UPDATE_CODE>
+		    (L:BAGOLUC172_LIGHTPANEL3, enum) 1 (&gt;K:2:PEDESTRAL_LIGHTS_POWER_SETTING_SET)
+		    (L:BAGOLUC172_LIGHTPANEL3, enum) 0 != (>A:LIGHT PEDESTRAL:1, Bool)
+		</UPDATE_CODE>
+	    </UseTemplate>
+	</Component>
+
+	<!-- Cabin Emissives -->
+	<Component ID="LIGHTING_Knob_Light_Copilot" Node="LIGHTING_Knob_Light_Copilot">
+	    <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+		<WRAP>False</WRAP>
+	    <PART_ID>LIGHTING_Knob_Light_Copilot</PART_ID>
+		<ANIM_CODE>(L:BAGOLUC172_CABIN2, bool)</ANIM_CODE>
+		<ANIM_NAME>LIGHTING_Knob_Light_Copilot</ANIM_NAME>
+		<ANIM_LENGTH>100</ANIM_LENGTH>
+		<ANTICLOCKWISE_CODE>
+		    (L:BAGOLUC172_CABIN2, enum) -- 0 max (&gt;L:BAGOLUC172_CABIN2, enum)
+		</ANTICLOCKWISE_CODE>
+		<CLOCKWISE_CODE>
+		    (L:BAGOLUC172_CABIN2, enum) ++ 100 min (&gt;L:BAGOLUC172_CABIN2, enum)
+		</CLOCKWISE_CODE>
+		<TOOLTIP_TITLE>@TT_Package.LIGHTING_SWITCH_LIGHT_FLOODLIGHT_BRIGHTNESS_COPILOT_TITLE</TOOLTIP_TITLE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_GT_Update">
+		<FREQUENCY>20</FREQUENCY>
+		<UPDATE_CODE>
+		    (L:BAGOLUC172_CABIN2, enum) 2 (&gt;K:2:CABIN_LIGHTS_POWER_SETTING_SET)
+		    (L:BAGOLUC172_CABIN2, enum) 0 != (>A:LIGHT CABIN:2, Bool)
+		</UPDATE_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="LIGHTING_Knob_Light_Pilot" Node="LIGHTING_Knob_Light_Pilot">
+	    <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+		<WRAP>False</WRAP>
+		<PART_ID>LIGHTING_Knob_Light_Pilot</PART_ID>
+		<ANIM_CODE>(L:BAGOLUC172_CABIN1, bool)</ANIM_CODE>
+		<ANIM_NAME>LIGHTING_Knob_Light_Pilot</ANIM_NAME>
+		<ANIM_LENGTH>100</ANIM_LENGTH>
+		<ANTICLOCKWISE_CODE>
+		    (L:BAGOLUC172_CABIN1, enum) -- 0 max (&gt;L:BAGOLUC172_CABIN1, enum)
+		</ANTICLOCKWISE_CODE>
+		<CLOCKWISE_CODE>
+		    (L:BAGOLUC172_CABIN1, enum) ++ 100 min (&gt;L:BAGOLUC172_CABIN1, enum)
+		</CLOCKWISE_CODE>
+		<TOOLTIP_TITLE>@TT_Package.LIGHTING_SWITCH_LIGHT_FLOODLIGHT_BRIGHTNESS_PILOT_TITLE</TOOLTIP_TITLE>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_GT_Update">
+		<FREQUENCY>20</FREQUENCY>
+	    <UPDATE_CODE>
+		(L:BAGOLUC172_CABIN1, enum) 1 (&gt;K:2:CABIN_LIGHTS_POWER_SETTING_SET)
+		(L:BAGOLUC172_CABIN1, enum) 0 != (>A:LIGHT CABIN:1, Bool)
+	    </UPDATE_CODE>
+	    </UseTemplate>
+	</Component>
+	<Component ID="LIGTHING_Cabin_Emissive">
+	    <DefaultTemplateParameters>
+		<USE_INTEGRATED_POWER_SETTING>True</USE_INTEGRATED_POWER_SETTING>
+	    </DefaultTemplateParameters>
+	    <UseTemplate Name="ASOBO_LIGHTING_Cabin_Emissive_Template">
+		<NODE_ID>LIGHTING_Light_Copilot</NODE_ID>
+		<SIMVAR_INDEX>2</SIMVAR_INDEX>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Cabin_Emissive_Template">
+		<NODE_ID>LIGHTING_Light_Pilot</NODE_ID>
+		<SIMVAR_INDEX>1</SIMVAR_INDEX>
+	    </UseTemplate>
+	    <UseTemplate Name="ASOBO_LIGHTING_Ambient_Template">
+		<INIT_VALUE>0</INIT_VALUE>
+		<BOUNCE_POTENTIOMETER_PERCENT>
+		    (A:LIGHT CABIN POWER SETTING:1, Percent) (A:LIGHT CABIN ON:1, bool) * +
+		    (A:LIGHT CABIN POWER SETTING:2, Percent) (A:LIGHT CABIN ON:2, bool) * + 2 /
+		</BOUNCE_POTENTIOMETER_PERCENT>
+		<POTENTIOMETER>7</POTENTIOMETER>
+	    </UseTemplate>
+	</Component>
+	<!-- Light switches -->
+	<UseTemplate Name="ASOBO_LIGHTING_Switch_Light_Beacon_Template"> 
+	    <TT_DESCRIPTION_ID>@TT_Package.LIGHTING_SWITCH_LIGHT_BEACON_ACTION_SET</TT_DESCRIPTION_ID>
+	    <ANIM_NAME>LIGHTING_Switch_Light_Beacon_b</ANIM_NAME>
+	    <NODE_ID>LIGHTING_Switch_Light_Beacon_b</NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_LIGHTING_Switch_Light_Landing_Template">    
+	    <TT_DESCRIPTION_ID>@TT_Package.LIGHTING_SWITCH_LIGHT_LANDING_ACTION_SET</TT_DESCRIPTION_ID>
+	    <ANIM_NAME>LIGHTING_Switch_Light_Landing_b</ANIM_NAME>
+	    <NODE_ID>LIGHTING_Switch_Light_Landing_b</NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_LIGHTING_Switch_Light_Taxi_Template">
+	    <TT_DESCRIPTION_ID>@TT_Package.LIGHTING_SWITCH_LIGHT_TAXI_ACTION_SET</TT_DESCRIPTION_ID>	
+	    <ANIM_NAME>LIGHTING_Switch_Light_Taxi_b</ANIM_NAME>
+	    <NODE_ID>LIGHTING_Switch_Light_Taxi_b</NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_LIGHTING_Switch_Light_Navigation_Template">
+	    <SIMVAR_INDEX>0</SIMVAR_INDEX>
+	    <TT_DESCRIPTION_ID>@TT_Package.LIGHTING_SWITCH_LIGHT_NAV_ACTION_SET</TT_DESCRIPTION_ID>		
+	    <ANIM_NAME>LIGHTING_Switch_Light_Nav_b</ANIM_NAME>
+	    <NODE_ID>LIGHTING_Switch_Light_Nav_b</NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_LIGHTING_Switch_Light_Strobe_Template"> 
+	    <SIMVAR_INDEX>0</SIMVAR_INDEX>
+	    <TT_DESCRIPTION_ID>@TT_Package.LIGHTING_SWITCH_LIGHT_STROBE_ACTION</TT_DESCRIPTION_ID>
+	    <TOOLTIP_TITLE>@TT_Package.LIGHTING_SWITCH_LIGHT_STROBE_TITLE</TOOLTIP_TITLE>
+	    <ANIM_NAME>LIGHTING_Switch_Light_Strobe_b</ANIM_NAME>
+	    <NODE_ID>LIGHTING_Switch_Light_Strobe_b</NODE_ID>
+	</UseTemplate>
+	<CameraTitle>Light Switches</CameraTitle>
+    </Component>
+
+    <!-- DEICE ############################## -->
+    <Component ID="DEICE">
+	<UseTemplate Name="ASOBO_DEICE_Switch_Pitot_Template">
+	    <NODE_ID>DEICE_Switch_PitotHeat_b</NODE_ID>
+	    <ANIM_NAME>DEICE_Switch_PitotHeat_b</ANIM_NAME>
+	</UseTemplate>
+	<CameraTitle>Light Switches</CameraTitle>
+    </Component>
+
+    <!-- PASSENGER ########################## -->
+    <Component ID="PASSENGER">
+	<Parameters Type="Default">
+	    <INVERT_IM_DRAG_INPUT_SCALAR>True</INVERT_IM_DRAG_INPUT_SCALAR>
+	    <INVERT_INTERACTION>True</INVERT_INTERACTION>
+	</Parameters>
+	<UseTemplate Name="ASOBO_PASSENGER_Lever_Cabin_Heat_Template">
+	    <NODE_ID>PASSENGER_Switch_Cabin_Heat_1</NODE_ID>
+	    <ANIM_NAME>PASSENGER_Switch_Cabin_Heat_1</ANIM_NAME>
+	    <BUTTON_NODE_ID>PASSENGER_Switch_Cabin_Heat_1_Button</BUTTON_NODE_ID>
+	    <HIGHLIGHT_NODE_ID>PASSENGER_SWITCH_CABIN_HEAT_1_VISUAL</HIGHLIGHT_NODE_ID>
+	</UseTemplate>
+	<UseTemplate Name="ASOBO_PASSENGER_Lever_Cabin_Air_Template">
+	    <NODE_ID>PASSENGER_Switch_Cabin_Air_1</NODE_ID>
+	    <ANIM_NAME>PASSENGER_Switch_Cabin_Air_1</ANIM_NAME>
+	    <BUTTON_NODE_ID>PASSENGER_Switch_Cabin_Air_1_Button</BUTTON_NODE_ID>
+	    <HIGHLIGHT_NODE_ID>PASSENGER_SWITCH_CABIN_AIR_1_VISUAL</HIGHLIGHT_NODE_ID>
+	</UseTemplate>
+	<CameraTitle>Radio Stack Bottom</CameraTitle>
+    </Component>
+
+    <!-- SAFETY ############################# -->
+    <Component ID="SAFETY">
+	<UseTemplate Name="ASOBO_SAFETY_Switch_AlternateStaticAir_Template">
+	    <NODE_ID>SAFETY_Push_AlternateStaticAir</NODE_ID>
+	    <ANIM_NAME>SAFETY_Push_AlternateStaticAir</ANIM_NAME>
+	    <INVERT_SWITCH_ON_CONDITION>True</INVERT_SWITCH_ON_CONDITION>
+	</UseTemplate>
+	<CameraTitle>Light Switches</CameraTitle>
+    </Component>
+
+    </Behaviors>
+</ModelInfo>

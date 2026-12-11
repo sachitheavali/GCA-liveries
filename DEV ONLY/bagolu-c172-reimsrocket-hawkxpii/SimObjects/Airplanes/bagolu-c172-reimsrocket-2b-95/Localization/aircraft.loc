@@ -1,0 +1,38 @@
+{
+  "LocalisationFile": {
+    "Version": 2,
+    "UUID": "ea52e66b-9afa-4638-b94f-4263c2282bf8",
+    "Languages": [
+      "en-US",
+      "fr-FR",
+      "es-ES",
+      "de-DE"
+    ],
+    "Strings": {
+      "AIRCRAFT.DESCRIPTION": {
+        "UUID": "cd99c84f-d72a-4fef-8a03-727717e38855",
+        "LastModifiedBy": "bagolu",
+        "LastModifiedDate": "2022-10-14 18:00:00",
+        "LocalizationStatus": "TranslationNeeded",
+        "Languages": {
+          "en-US": {
+"Text": "The FR172 Reims Rocket was produced by Reims Aviation in France from the late 1960s to the mid-1970s. It was powered by a Rolls-Royce built, fuel-injected, Continental IO-360-H(B) 210 hp (160 kW) engine with a constant-speed propeller. Variants included the FR172E until FR172J.<br><br>The Reims Rocket led to Cessna producing the R172K Hawk XP, a model available from 1977 to 1981 from both Wichita and Reims. This configuration featured a fuel-injected, Continental IO-360K (later IO-360KB) derated to 195 hp (145 kW) with a two-bladed, constant-speed propeller. The Hawk XP was capable of a 131-knot (243 km/h) cruise speed.<br><br>Owners claimed that the increased performance of the 'XP' didn't compensate for its increased purchase price and the higher operating costs associated with the larger engine. The aircraft was well accepted for use on floats, however, as the standard 172 is not a strong floatplane, even with only two people on board, while the XP's extra power improves water takeoff performance dramatically.<br><br>While numbered and marketed as 172s, the R172J and R172K models are actually certified on the Cessna 175 type certificate.<br>",
+            "LocalizationStatus": "TranslationNeeded"
+          },
+          "fr-FR": {
+            "Text": "Le Reims Rocket FR172 a été produit par Reims Aviation en France de la fin des années 1960 au milieu des années 1970. Il était propulsé par un moteur Continental IO-360-H (B) de 210 ch (160 kW) à injection de carburant construit par Rolls-Royce avec une hélice à vitesse constante. Les variantes comprenaient le FR172E jusqu'au FR172J.<br><br>Le Reims Rocket a conduit Cessna à produire le R172K Hawk XP, un modèle disponible de 1977 à 1981 construit à Wichita et à Reims. Cette configuration comportait un Continental IO-360K à injection de carburant (plus tard IO-360KB) déclassé en 195 ch (145 kW) avec une hélice bipale à vitesse constante. Le Hawk XP était capable d'une vitesse de croisière de 131 nœuds (243 km/h).<br><br>Les propriétaires ont affirmé que les performances accrues du « XP » ne compensaient pas son prix d'achat accru et les coûts d'exploitation plus élevés associé au plus gros moteur. L'avion était bien équipé pour une utilisation sur flotteurs, cependant, car le 172 standard n'est pas un hydravion très puissant, même avec deux personnes seules à bord, tandis que la puissance supplémentaire du XP améliore considérablement les performances de décollage.<br><br>Bien que numéroté et commercialisés sous le nom de 172, les modèles R172J et R172K sont en fait certifiés sur le certificat de type Cessna 175<br>.",
+            "LocalizationStatus": "TranslationNeeded"
+          },
+          "es-ES": {
+            "Text": "El FR172 Reims Rocket fue producido por Reims Aviation en Francia desde finales de la década de 1960 hasta mediados de la de 1970. Estaba propulsado por un motor Continental IO-360-H (B) de 210 hp (160 kW) de inyección de combustible construido por Rolls-Royce con una hélice de velocidad constante. Las variantes incluían el FR172E hasta el FR172J.<br><br>El Reims Rocket llevó a Cessna a producir el R172K Hawk XP, un modelo disponible entre 1977 y 1981 en Wichita y Reims. Esta configuración presentaba un Continental IO-360K (más tarde IO-360KB) con inyección de combustible reducido a 195 hp (145 kW) con una hélice de velocidad constante de dos palas. El Hawk XP era capaz de alcanzar una velocidad de crucero de 131 nudos (243 km/h).<br><br>Los propietarios afirmaron que el mayor rendimiento del 'XP' no compensó su mayor precio de compra y los mayores costos operativos asociado con el motor más grande. Sin embargo, el avión fue bien aceptado para su uso en flotadores, ya que el 172 estándar no es un hidroavión fuerte, incluso con solo dos personas a bordo, mientras que la potencia adicional del XP mejora drásticamente el rendimiento de despegue de agua.<br><br>Si bien está numerado y comercializados como 172, los modelos R172J y R172K en realidad están certificados en el certificado de tipo Cessna 175.<br>",
+            "LocalizationStatus": "TranslationNeeded"
+          },
+          "de-DE": {
+            "Text": "Die FR172 Reims Rocket wurde von Ende der 1960er bis Mitte der 1970er Jahre von Reims Aviation in Frankreich hergestellt. Sie wurde von einem von Rolls-Royce gebauten Continental IO-360-H (B) 210 PS (160 kW) Motor mit Kraftstoffeinspritzung und einem Propeller mit konstanter Drehzahl angetrieben. Zu den Varianten gehörten der FR172E bis FR172J.<br><br>Die Reims-Rocket führte dazu, dass Cessna die R172K Hawk XP produzierte, ein Modell, das von 1977 bis 1981 sowohl in Wichita als auch bei Reims erhältlich war. Diese Konfiguration bestand aus einem Continental IO-360K (später IO-360KB) mit Kraftstoffeinspritzung, der auf 195 PS (145 kW) mit einem zweiflügeligen Propeller mit konstanter Geschwindigkeit reduziert wurde. Die Hawk XP war in der Lage, eine Reisegeschwindigkeit von 131 Knoten (243 km/h) zu erreichen. Eigentümer behaupteten, dass die gesteigerte Leistung der  „XP“ seinen höheren Kaufpreis und die höheren Betriebskosten nicht kompensierte. Das Flugzeug wurde jedoch für den Einsatz auf Schwimmern gut angenommen, da die Standard-172 selbst mit nur zwei Personen an Bord kein starkes Wasserflugzeug ist, während die zusätzliche Leistung der XP die Wasserstartleistung dramatisch verbessert. Die als 172er vermarkteten Modelle R172J und R172K sind tatsächlich auf dem Cessna 175-Typenzertifikat zertifiziert.<br>",
+            "LocalizationStatus": "TranslationNeeded"
+          }
+        }
+      }
+    }
+  }
+}

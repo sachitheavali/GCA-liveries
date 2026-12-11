@@ -1,0 +1,385 @@
+<link rel="stylesheet" href="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/bagoluc172_book.css" />
+<script type="text/html" id="bagoluc172_book">
+	<div id="Main">
+		<!-- header -->
+		<div id="header">
+			<h1>Cessna 172 Reims Rocket</h1>
+			<div class="copyright">						
+				<label>
+					<input id="GOTOPAGEZ" class="none" type="button"/ value="">
+				</label>
+				v6.4.1 (c) Asobo, Bagolu (2020-2026)
+			</div>
+		</div>
+
+		<!-- bottom -->
+		<div class="bottomnote">
+			<span>Click on spiral to close and stow the book</span>
+		</div>
+		<div class="pagerbuttons">
+		    <input id="GOTOPAGEA" class="bagoluc172-PagerButton" type="button"/ value="&larr;">
+		    <input id="GOTOPAGEB" class="bagoluc172-PagerButton" type="button"/ value="&rarr;">
+		</div>
+
+		<div id="BOOK_PAGE0">
+			<div id="planeface" class="planeface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-plane.png">
+			</div>
+			<div id="planefaceff" class="planeface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-plane-ff.png">
+			</div>
+			<div id="planefacefb" class="planeface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-plane-fb.png">
+			</div>
+			<div id="planefacetd" class="planeface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-plane-td.png">
+			</div>
+			<div id="planefacewc" class="planeface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-plane-wc.png">
+			</div>
+			<div id="planefacecv" class="planeface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-plane-cv.png">
+			</div>
+			<div id="planefacegp" class="planeface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-plane-gp.png">
+			</div>
+
+			<!-- Ext options -->
+			<div class="label_l" id="extopts">
+				<h2>Exterior options</h2>
+			</div>
+			<div class="label_l" id="optroofwindows">
+				<input id="ROOFWINDOWS" class="bagoluc172-OptionButton" type="button"/>
+				Roof windows
+			</div>
+			<div class="label_l" id="optcovers">
+				<input id="COVERS" class="bagoluc172-OptionButton" type="button"/>
+				Covers
+			</div>
+			<div class="label_l" id="optanchor">
+				<input id="ANCHOR" class="bagoluc172-OptionButton" type="button"/>
+				Anchor
+			</div>
+			<!-- Save options -->
+			<div class="label_l" id="saveopts">
+				<h2>Save options</h2>
+			</div>
+			<div class="label_l" id="optsaveall">
+				<input id="SAVENOW" class="bagoluc172-SaveButton" type="button"/>
+				Save all options (exterior, interior, cargo)
+			</div>
+			<div class="label_l" id="optstatesaving">
+				<input id="STATESAVING" class="bagoluc172-OptionButton" type="button"/>
+				State saving (controls, buttons...)
+			</div>
+			<div class="label_l" id="optcolddark">
+				<input id="COLDDARK" class="bagoluc172-SaveButton" type="button"/>
+				Set plane in cold & dark state
+			</div>
+		</div>
+		<div id="BOOK_PAGE1">
+			<!-- Int options -->
+			<div id="panelface" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel.png">
+			</div>
+			<div id="panelfacepc" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel-pc.png">
+			</div>
+			<div id="panelfacecc" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel-cc.png">
+			</div>
+			<div id="panelfacecb" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel-cb.png">
+			</div>
+			<div id="panelfacec1" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel-c1.png">
+			</div>
+			<div id="panelfacec2" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel-c2.png">
+			</div>
+			<div id="panelfacehl" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel-hl.png">
+			</div>
+			<div id="panelfaceaoa" class="panelface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-panel-aoa.png">
+			</div>
+			<div class="label_l" id="intopts">
+				<h2>Interior options</h2>
+			</div>
+			<div class="label_l label_t" id="optchecklists">
+				Checklists:
+			</div>
+			<div class="label_l" id="optbuttonlist">
+				<input id="BUTTONSLIST" class="bagoluc172-OptionButton" type="button"/>
+				Flip checklist box
+			</div>
+			<div class="label_l" id="optcardlist">
+				<input id="CARDLIST" class="bagoluc172-OptionButton" type="button"/>
+				Checklist card
+			</div>
+			<div class="label_l" id="opthidemanuallogo">
+				<input id="HIDEMANUALLOGO" class="bagoluc172-OptionButton" type="button"/>
+				Hide manual page
+			</div>
+			<div class="label_r label_t" id="optcompass">
+				Compass:
+			</div>
+			<div class="label_r" id="optcompass1">
+				On board
+				<input id="COMPASS1" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optcompass2">
+				On screen
+				<input id="COMPASS2" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optcompass0">
+				None
+				<input id="COMPASS0" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optcover">
+				Panel cover
+				<input id="PANELCOVER" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_l label_t" id="optflightdir">
+				Flight director:
+			</div>
+			<div class="label_l" id="optfdgyro">
+				<input id="FDGYRO" class="bagoluc172-OptionButton" type="button"/>
+				Directional gyroscope
+			</div>
+			<div class="label_l" id="optfdhsi">
+				<input id="FDHSI" class="bagoluc172-OptionButton" type="button"/>
+				HSI
+			</div>
+			<div class="label_l" id="optfdg5">
+				<input id="FDG5" class="bagoluc172-OptionButton" type="button"/>
+				Garmin G5 MFD
+			</div>
+			<div class="label_l label_t" id="opthoriz">
+				Artificial horizon
+			</div>
+			<div class="label_l" id="opthzstd">
+				<input id="HZSTD" class="bagoluc172-OptionButton" type="button"/>
+				Standard
+			</div>
+			<div class="label_l" id="opthzg5">
+				<input id="HZG5" class="bagoluc172-OptionButton" type="button"/>
+				Garmin G5 PFD
+			</div>
+			<div class="label_l label_t" id="optinst">
+				Optional instruments:
+			</div>
+			<div class="label_l" id="optaoa">
+				<input id="AOA" class="bagoluc172-OptionButton" type="button"/>
+				AOA indicator
+			</div>
+			<div class="label_r label_t" id="optradiostack">
+				Radio stack:
+			</div>
+			<div class="label_r" id="optrsvfr">
+				Simple VFR
+				<input id="RSVFR" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optrsradios">
+				Full radios
+				<input id="RSRADIOS" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optrskln90b">
+				Bendinx/King KLN 90B
+				<input id="RSKLN90B" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optrsg430">
+				Garmin gns430
+				<input id="RSG430" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optrstds750">
+				Garmin TDS gtn750
+				<input id="RSTDS750" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optrspms750">
+				Garmin PMS gtn750
+				<input id="RSPMS750" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+		</div>
+
+		<div id="BOOK_PAGE2">
+			<div class="label_l" id="cargoopts">
+				<h2>Cargo options</h2>
+			</div>
+			<div id="cargoface" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo.png">
+			</div>
+			<div id="cargofacebags" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-bags.png">
+			</div>
+			<div id="cargofaceluggage" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-luggage.png">
+			</div>
+			<div id="cargofacebackseats" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-backseats.png">
+			</div>
+			<div id="cargofacefrontseat" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-frontseat.png">
+			</div>
+			<div id="cargofacepaxL" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-paxL.png">
+			</div>
+			<div id="cargofacepaxR" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-paxR.png">
+			</div>
+			<div id="cargofaceboxesL" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-boxesL.png">
+			</div>
+			<div id="cargofaceboxesR" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-boxesR.png">
+			</div>
+			<div id="cargofacecamping" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-camping.png">
+			</div>
+			<div id="cargofacecasesL" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-casesL.png">
+			</div>
+			<div id="cargofacecasesR" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-casesR.png">
+			</div>
+			<div id="cargofacecratesL" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-cratesL.png">
+			</div>
+			<div id="cargofacecratesR" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-cratesR.png">
+			</div>
+			<div id="cargofacetanksL" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-tanksL.png">
+			</div>
+			<div id="cargofacetanksR" class="cargoface">
+				<img src="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/book-cargo-tanksR.png">
+			</div>
+			<div class="label_r" id="optpilotvisible">
+				Pilot visible
+				<input id="PILOTVISIBLE" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optstuff">
+				Various stuff
+				<input id="VARIOUSSTUFF" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_l" id="optcopilotvisible">
+				<input id="COPILOTVISIBLE" class="bagoluc172-OptionButton" type="button"/>
+				Copilot visible
+			</div>
+			<div class="label_l" id="optfrontrightseat">
+				<input id="FRONTRIGHTSEAT" class="bagoluc172-OptionButton" type="button"/>
+				Right seat
+			</div>
+			<div class="label_r" id="optbackseats">
+				Back seats
+				<input id="BACKSEATS" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_r" id="optpaxleft">
+				Left pax
+				<input id="LEFTPASSENGER" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+			<div class="label_l" id="optpaxright">
+				<input id="RIGHTPASSENGER" class="bagoluc172-OptionButton" type="button"/>
+				Right pax
+			</div>
+			<div class="label_l" id="optluggage">
+				<input id="CARGO_LUGGAGE" class="bagoluc172-OptionButton" type="button"/>
+				Luggage
+			</div>
+			<div class="label_r" id="optcampingleft">
+				Camping set
+				<input id="CARGO_L_CAMPING" class="bagoluc172-CargoButton" type="button"/>
+			</div>
+			<div class="label_l" id="optcampingright">
+				<input id="CARGO_R_CAMPING" class="bagoluc172-CargoButton" type="button"/>
+				Camping set
+			</div>
+			<div class="label_r" id="optcratesleft">
+				Crates
+				<input id="CARGO_L_CRATES" class="bagoluc172-CargoButton" type="button"/>
+			</div>
+			<div class="label_l" id="optcratesright">
+				<input id="CARGO_R_CRATES" class="bagoluc172-CargoButton" type="button"/>
+				Crates
+			</div>
+			<div class="label_r" id="optboxesleft">
+				Boxes
+				<input id="CARGO_L_CBBOXES" class="bagoluc172-CargoButton" type="button"/>
+			</div>
+			<div class="label_l" id="optboxesright">
+				<input id="CARGO_R_CBBOXES" class="bagoluc172-CargoButton" type="button"/>
+				Boxes
+			</div>
+			<div class="label_r" id="opttanksleft">
+				Tanks
+				<input id="CARGO_L_TANKS" class="bagoluc172-CargoButton" type="button"/>
+			</div>
+			<div class="label_l" id="opttanksright">
+				<input id="CARGO_R_TANKS" class="bagoluc172-CargoButton" type="button"/>
+				Tanks
+			</div>
+			<div class="label_r" id="optcasesleft">
+				Flight cases
+				<input id="CARGO_L_FCASES" class="bagoluc172-CargoButton" type="button"/>
+			</div>
+			<div class="label_l" id="optcasesright">
+				<input id="CARGO_R_FCASES" class="bagoluc172-CargoButton" type="button"/>
+				Flight cases
+			</div>
+			<div class="label_r" id="optemptyleft">
+				Empty
+				<input id="CARGO_L_EMPTY" class="bagoluc172-CargoButton" type="button"/>
+			</div>
+			<div class="label_l" id="optemptyright">
+				<input id="CARGO_R_EMPTY" class="bagoluc172-CargoButton" type="button"/>
+				Empty
+			</div>
+			<div class="label_l" id="optbags">
+				<input id="CARGO_BAGS" class="bagoluc172-OptionButton" type="button"/>
+				Bags
+			</div>
+
+		</div>	
+		<div id="BOOK_PAGE9">
+			<div class="label_l" id="debug1">
+				<h1>DEBUG</h1>
+
+				<h2>Save options</h2>
+				<input id="SAVENOW" class="bagoluc172-SaveButton" type="button"/>
+				Save options above<br/>
+				<input id="LOADNOW" class="bagoluc172-SaveButton" type="button"/>
+				Load above options from this page<br/>
+
+				<h2>State saving</h2>
+				<input id="SAVE2" class="bagoluc172-SaveButton" type="button"/>
+				Save now<br/>
+				<input id="LOAD2" class="bagoluc172-SaveButton" type="button"/>
+				Load now<br/>
+
+				<h2>Misc</h2>
+				<input id="MISC1" class="bagoluc172-SaveButton" type="button"/>
+				Misc1<br/>
+				<input id="MISC2" class="bagoluc172-SaveButton" type="button"/>
+				Misc2<br/>
+				<input id="MISC3" class="bagoluc172-SaveButton" type="button"/>
+				Misc3<br/>
+
+				<hr/>
+				UNAVAILABLE FOR AMPHIBIAN
+				<input id="FRONTFAIRINGS" class="bagoluc172-OptionButton" type="button"/>
+				<input id="BACKFAIRINGS" class="bagoluc172-OptionButton" type="button"/>
+				<input id="FAIRINGSTYLE" class="bagoluc172-OptionButton" type="button"/>
+				<input id="TIEDOWNS" class="bagoluc172-OptionButton" type="button"/>
+				<input id="WHEELCHOCKS" class="bagoluc172-OptionButton" type="button"/>
+				<input id="GPU" class="bagoluc172-OptionButton" type="button"/>
+				<input id="SKYDIVING" class="bagoluc172-OptionButton" type="button"/>
+				<input id="UNLOAD" class="bagoluc172-OptionButton" type="button"/>
+			</div>
+		</div>
+	</div>
+</script>
+
+<script type="text/javascript" src="/JS/dataStorage.js"></script>
+<script type="text/javascript" src="/JS/coherent.js"></script>
+<script type="text/javascript" src="/JS/common.js"></script>
+<script type="text/html" import-script="/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/bagoluc172_book.js"></script>

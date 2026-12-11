@@ -1,0 +1,35 @@
+:root {
+  --bodyHeightScale: 1; }
+ 
+html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+html body {
+    -webkit-user-select: none;
+    font-family: var(--font);
+    height: 100%;
+    width: 100%;
+	margin: 0;
+    padding: 0;
+    color: black;
+    background-color: white;
+	background-image: url('/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/maps/background.png');
+	border: 0px;
+} 
+
+#CONTENT {
+	font-size: 2.5em;
+	margin-top: 50px;
+	margin-left: 30px;
+}
+
+a:link {
+    color: black;
+}
+	
+
+
+	

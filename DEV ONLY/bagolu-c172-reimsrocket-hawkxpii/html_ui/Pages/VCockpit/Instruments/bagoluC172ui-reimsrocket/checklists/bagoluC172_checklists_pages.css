@@ -1,0 +1,170 @@
+:root {
+  --bodyHeightScale: 1; }
+ 
+html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+html body {
+    -webkit-user-select: none;
+    font-family: var(--font);
+    height: 100%;
+    width: 96%;
+	margin-left: 2%;
+    padding: 0;
+    color: black;
+    background-color: white;
+	border: 0px;
+} 
+
+#CONTENT {
+	font-size: 2.5em;
+}
+
+h1 {
+	 text-align: center;
+	 margin: 0em;
+	 font-size: 3em;
+}
+h2 {
+	 margin-top: 0.5em;
+}
+h3 {
+	 margin-top: 0.2em;
+	 margin-bottom: 0.1em;
+	 color: white;
+     border: solid 1px;
+	 border-color: black;
+	 padding-left: 5px;
+}
+
+h3.checklist {
+    background-color: blue;
+}
+h3.procedure {
+    background-color: orange;
+}
+h3.emergency {
+    background-color: red;
+}
+
+
+/** MENUBAR **/
+table.menubar {
+	 margin: 0px;
+	 width: 100%;
+	 border: 0px;
+	 text-align: center;
+}
+table.menubar tr td {
+	 font-size: 2.5em;	 
+}
+table.menubar tr td.menu1 {
+     background-color: #222222;
+}
+table.menubar tr td.menu2 {
+     background-color: #666666;
+}
+table.menubar tr td.menu3 {
+     background-color: #888888;
+}
+table.menubar a {
+	color: white;
+}
+table.menubar a {
+    text-decoration: none;
+    font-weight: bold;
+}
+table.menubar a:hover, 
+table.menubar a:focus {
+    text-decoration: none;
+}
+
+/** LIST **/
+table.list {
+	 width: 100%;
+}
+table.list tr td {
+	 font-size: 2.3em;
+     width: 50%;
+	 vertical-align: top;	
+}
+table.list a {
+    text-decoration: none;
+    font-weight: bold;
+}
+table.list a:hover, 
+table.list a:focus {
+    text-decoration: none;
+}
+
+ul {
+	margin: 0px;
+    list-style-type: square;
+	list-style-position: outside;
+}
+li {
+}
+/** CHECKLIST **/
+table.checklist {
+	width: 100%;
+	border: solid 1px;
+}
+table.checklist tr td {
+	 font-size: 2em;	 
+}
+table.checklist tr td:nth-child(2n) {
+    color: #4444EE;
+}
+
+/** REFERENCE **/
+table.reference,table.reference2 {
+	width: 100%;
+	border: solid 0px;
+}
+table.reference tr td,table.reference2 tr td {
+	 font-size: 1.2em;
+}
+table.reference tr td:nth-child(3n+2),table.reference2 tr td:nth-child(2) {
+    color: #4444EE;
+	text-align: right;
+}
+table.reference tr td:nth-child(3n+3),table.reference2 tr td:nth-child(3) {
+	text-align: right;
+	padding-right: 0.4em;
+	border-right: solid 1px;
+}
+table.reference2 tr td:nth-child(4) {
+	text-align: right;
+	padding-right: 0.4em;
+	border-right: solid 1px;
+}
+table.reference2 tr td:nth-child(5) {
+	text-align: center;
+}
+table.reference tr {
+	 border: solid 1px;
+}
+
+/** A **/
+table.menubar a {
+	color: white;
+}
+table.menubar a,
+table.list a {
+    text-decoration: none;
+    font-weight: bold;
+}
+table.menubar a:hover, 
+table.menubar a:focus,
+table.list a:hover, 
+table.list a:focus {
+    text-decoration: none;
+}
+
+	
+
+
+	

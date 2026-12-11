@@ -1,0 +1,125 @@
+@font-face {
+    font-family: 'NotoEmoji';
+    src: url('/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/tablet/NotoEmoji-Regular.ttf');
+}
+
+:root {
+  --bodyHeightScale: 1; }
+ 
+html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+html body {
+  -webkit-user-select: none;
+  font-family: var(--font);
+  font-size: calc(var(--viewportHeightRatio) * (150px / 21.6) * var(--currentPageHeight) / 100 );
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: black;
+  background-color: #787878;  
+  background-image: url('/Pages/VCockpit/Instruments/bagoluC172ui-reimsrocket/tablet/background.png');
+} 
+
+h1 {
+	 text-align: center;
+}
+h2 {
+	 margin-top: 0.5em;
+}
+.copyright {
+	text-align: right;
+}
+
+#tablet_wrapped {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  height: 1024px;
+  min-height: 0;
+  min-width: 0;
+  overflow:hidden;
+  align-items: stretch !important;
+  flex: 1 1 auto !important;
+}
+#tablet_wrapped #tablet_iframe {
+  flex: 1 1 auto !important;
+  border: 0;
+}
+
+#apps {
+	margin: 0px;
+	height: 1024px;
+}
+#apps table {
+	width: 100%;
+}
+#apps table tr td{
+	text-align: center;
+	width: 33%;
+	height: 100px;
+}
+.appentry {	
+    font-size: 0.7em;
+	border: solid black;
+	border-width: 4px;
+	border-radius: 15%;
+	background-color: black;
+	padding-top: 5px;
+	margin-left: 5px;
+	margin-right: 5px;
+	color: white;
+}
+
+.appchooser,
+.topcomment,
+.bottomcomment {
+	margin-left: 20px;
+	margin-right: 20px;
+	margin-top: 40px;
+	text-align: center;
+}
+
+.topcomment {
+	border: solid black;
+	border-width: 4px;
+	border-radius: 0%;
+	background-color: #c8c8c8;	
+}
+.bottomcomment {
+	border: solid black;
+	border-width: 4px;
+	border-radius: 0%;
+	font-size: 0.8em;
+	background-color: #c8c8c8;
+}
+
+.menu {
+	background-color: #aaaaaa;
+	height: 40px;
+	width: 100%;
+	font-size: 0.8em;
+	font-family: NotoEmoji;
+}
+.menuleft {	
+	position: absolute;
+	left: 5px;
+	top: 2 px;
+	text-align: left;
+}
+.menucenter {	
+	position: absolute;
+	left: 49%;
+	top: 2 px;
+	text-align: center;
+}
+.menuright {	
+	position: absolute;
+	left: 90%;
+	top: 2 px;
+	text-align: right;
+}

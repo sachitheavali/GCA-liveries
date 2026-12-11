@@ -1,0 +1,91 @@
+:root {
+  --bodyHeightScale: 1; }
+ 
+html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+html body {
+  -webkit-user-select: none;
+  font-family: var(--font);
+  font-size: calc(var(--viewportHeightRatio) * (150px / 21.6) * var(--currentPageHeight) / 100 );
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: black;
+  background-color: white  
+} 
+
+h1 {
+	 text-align: center;
+}
+h2 {
+	 margin-top: 0.5em;
+}
+.copyright {
+	text-align: right;
+}
+
+bagoluc172_cardboard-element {
+	width: 100%;
+	height: 100%;
+    color: black;
+    background-color: white;	
+	font-family: Arial;
+	overflow: hidden;
+}
+
+bagoluc172_cardboard-element #Main {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content: center;
+    background-color: white;
+    height:100% !important;
+    width: 100% !important;
+}  
+
+#cardboard_menu {
+  width: 100% !important;
+  height: 90px !important;
+  background-color: #00337b;
+  padding-left: 60px;
+  margin-top: 0px;
+  padding-top: 20px
+}
+
+
+#cardboard_wrapped {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0;
+  min-width: 0;
+  overflow:hidden;
+  align-items: stretch !important;
+  flex: 1 1 auto !important;
+}
+#cardboard_wrapped #cardboard_iframe {
+  flex: 1 1 auto !important;
+  border: 0;
+}
+
+#cardboard_menu  .MapButton {
+    height: 40px;
+    width: 60px;
+    background-color: white;
+	border-radius: 20%;
+	border: solid black;
+	border-width: 2px;
+	font-size: 0.5em;
+	font-weight: bold;
+	color: #00337b;
+}
+
+
+
+	

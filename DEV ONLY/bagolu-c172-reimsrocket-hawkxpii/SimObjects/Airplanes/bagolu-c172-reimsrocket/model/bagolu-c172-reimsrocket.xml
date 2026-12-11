@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+	<LODS>
+		<LOD minSize="0" ModelFile="bagolu-c172-reimsrocket.gltf"/>		
+	</LODS>
+	<Behaviors>
+		<!-- Includes ###################################### -->
+		<Include ModelBehaviorFile="Asobo\Common.xml"/>
+		<Include ModelBehaviorFile="Asobo\Exterior.xml"/>
+		<Include ModelBehaviorFile="Asobo\Generic\FX.xml"/>
+		<!-- ###################################### -->
+		<Component ID="HANDLING">
+			<UseTemplate Name="ASOBO_HANDLING_Elevator_Template">
+				<ANIM_NAME>elevator_percent_key</ANIM_NAME>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_HANDLING_Elevator_Template">
+				<TRIM_ONLY>True</TRIM_ONLY>
+				<ANIM_NAME_TRIM>trimtab_elevator_key</ANIM_NAME_TRIM>
+				<INVERT_ANIM>True</INVERT_ANIM>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_HANDLING_Aileron_Template">
+				<ANIM_NAME_LEFT>l_aileron_percent_key</ANIM_NAME_LEFT>
+				<ANIM_NAME_RIGHT>r_aileron_percent_key</ANIM_NAME_RIGHT>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_HANDLING_Rudder_Template">
+				<ANIM_NAME>rudder_percent_key</ANIM_NAME>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_HANDLING_Flaps_Template">
+				<ANIM_NAME_LEFT>l_flap_percent_key</ANIM_NAME_LEFT>
+				<ANIM_NAME_RIGHT>r_flap_percent_key</ANIM_NAME_RIGHT>
+			</UseTemplate>
+		</Component>
+		<Component ID="ENGINE">
+			<UseTemplate Name="ASOBO_ENGINE_Propeller_Template">
+				<ID>1</ID>
+				<ANIM_NODE_ID>Prop172</ANIM_NODE_ID>
+				<ANIM_NAME>prop_anim</ANIM_NAME>
+				<STILL_NODE_ID>Prop172_nose_cone_still</STILL_NODE_ID>
+				<SLOW_NODE_ID>Prop172_nose_cone_slow</SLOW_NODE_ID>
+				<PROP_BLURRED_NODE_ID>Prop172_blurred</PROP_BLURRED_NODE_ID>
+				<CONE_BLURRED_NODE_ID>Prop172_nose_cone_blurred</CONE_BLURRED_NODE_ID>
+				<PROP_SIDE_BLURRED_NODE_ID>Prop172_SIDE_BLUR</PROP_SIDE_BLURRED_NODE_ID>
+				<FROSTED_BLURRED_NODE_ID>Prop172_Nose_Blurred_Frost</FROSTED_BLURRED_NODE_ID>
+				<FROSTED_STILL_NODE_ID>Prop172_Nose_Frost</FROSTED_STILL_NODE_ID>
+				<FROSTED_SLOW_NODE_ID>Prop172_Nose_Slow_Frost</FROSTED_SLOW_NODE_ID>
+				<!-- Blades -->
+				<BLADE_COUNT>3</BLADE_COUNT>
+				<PREFIX_BLADE_NODE_ID>prop1_blade</PREFIX_BLADE_NODE_ID>
+				<SUFFIX_BLADE_NODE_ID_FROSTED>_Frost</SUFFIX_BLADE_NODE_ID_FROSTED>
+				<!-- prop beta -->
+				<USE_BLADE_ROTATION>True</USE_BLADE_ROTATION>
+				<ROTATION_ANIM_NAME>prop1_blades</ROTATION_ANIM_NAME>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_ENGINE_CowlFlaps_Template">
+				<ANIM_NAME>cowl_flap1_percent_key</ANIM_NAME>
+			</UseTemplate>
+		</Component>
+		<Component ID="GEARS">
+			<UseTemplate Name="ASOBO_GEAR_Center_Template">
+				<ANIM_NAME>c_gear</ANIM_NAME>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_Contact_Point_Template">
+				<ID>1</ID>
+				<ANIM_NAME>l_gear</ANIM_NAME>
+				<ONLY_COMPRESSION>True</ONLY_COMPRESSION>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_Contact_Point_Template">
+				<ID>2</ID>
+				<ANIM_NAME>r_gear</ANIM_NAME>
+				<ONLY_COMPRESSION>True</ONLY_COMPRESSION>
+			</UseTemplate>
+		</Component>
+		<Component ID="GEAR_Tires">
+			<DefaultTemplateParameters>
+				<NO_STILL_BLURRED_TRANSITION/>
+			</DefaultTemplateParameters>
+			<UseTemplate Name="ASOBO_GEAR_Center_Tire_Template">
+				<ANIM_NAME>c_tire_key</ANIM_NAME>
+				<NODE_ID_STILL>CENTRAL_WHEEL</NODE_ID_STILL>
+				<NODE_ID_BLURRED>CENTRAL_WHEEL_BLURRED</NODE_ID_BLURRED>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GEAR_Left_Tire_Template">
+				<ANIM_NAME>l_tire_key</ANIM_NAME>
+				<NODE_ID_STILL>LEFT_WHEEL</NODE_ID_STILL>
+				<NODE_ID_BLURRED>LEFT_WHEEL_BLURRED</NODE_ID_BLURRED>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GEAR_Right_Tire_Template">
+				<ANIM_NAME>r_tire_key</ANIM_NAME>
+				<NODE_ID_STILL>RIGHT_WHEEL</NODE_ID_STILL>
+				<NODE_ID_BLURRED>RIGHT_WHEEL_BLURRED</NODE_ID_BLURRED>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GEAR_Steering_Template">
+				<ANIM_NAME>c_wheel_key</ANIM_NAME>
+			</UseTemplate>
+		</Component>
+		<Component OverrideID="LANDING_FX">
+			<UseTemplate Name="ASOBO_WET_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>9</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_WET_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>10</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_WET_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>11</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_WET_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>12</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SMOKE_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>9</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SMOKE_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>10</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SMOKE_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>11</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SMOKE_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>12</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_DUST_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>9</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_DUST_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>10</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_DUST_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>11</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_DUST_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>12</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GRASS_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>9</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GRASS_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>10</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GRASS_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>11</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GRASS_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>12</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SNOW_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>9</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SNOW_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>10</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SNOW_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>11</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_SNOW_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>12</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_WATER_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>0</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_WATER_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>1</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_WATER_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>2</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_WATER_CP_LANDING_FX">
+				<FX_CONTACT_POINT_ID>3</FX_CONTACT_POINT_ID>
+			</UseTemplate>
+		</Component>		
+		<!-- ROOFWINDOWS ###################################### -->
+		<Component ID="bagoluC172_RoofWindowsext1" Node="bagoluC172_roofwindow_on">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_ROOFWINDOWS,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_RoofWindowsext2" Node="bagoluC172_roofwindow_off">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_ROOFWINDOWS,bool) !</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>		
+		<!-- WHEEL FAIRINGS ###################################### -->
+		<Component ID="fairings_front" Node="LANDING_CENTER_HULL">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_FAIRINGS_FRONT,bool) (L:BAGOLUC172_FAIRING_STYLE,bool) 1 == and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="fairings_front_old" Node="LANDING_CENTER_HULL_OLD">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_FAIRINGS_FRONT,bool) (L:BAGOLUC172_FAIRING_STYLE,bool) 0 == and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="fairings_back1" Node="LANDING_RIGHT_HULL">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool) not (L:BAGOLUC172_FAIRINGS_BACK,bool) and  (L:BAGOLUC172_FAIRING_STYLE,bool) 1 == and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="fairings_back1_old" Node="LANDING_RIGHT_HULL_OLD">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool) not (L:BAGOLUC172_FAIRINGS_BACK,bool) and  (L:BAGOLUC172_FAIRING_STYLE,bool) 0 == and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="fairings_back2" Node="LANDING_LEFT_HULL">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_FAIRINGS_BACK,bool) (L:BAGOLUC172_FAIRING_STYLE,bool) 1 == and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="fairings_back2_old" Node="LANDING_LEFT_HULL_OLD">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_FAIRINGS_BACK,bool) (L:BAGOLUC172_FAIRING_STYLE,bool) 0 == and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- WHEELCHOCKS ###################################### -->
+		<Component ID="bagoluC172_Chocks1" Node="bagoluC172_chocks_left">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_WHEELCHOCKS,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Chocks2" Node="bagoluC172_chocks_right">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_WHEELCHOCKS,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Chocks3">
+			<UseTemplate Name="ASOBO_GT_Update">
+				<FREQUENCY>30</FREQUENCY>
+				<UPDATE_CODE>(A:GROUND VELOCITY, Knots) 0.10 &gt; (A:SIM ON GROUND, Bool) 0 == or if{ 0 (&gt;L:BAGOLUC172_WHEELCHOCKS) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- TIEDOWNS ###################################### -->
+		<Component ID="bagoluC172_Tiedowns1" Node="bagoluC172_TieDowns">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_TIEDOWNS,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>	
+		<Component ID="bagoluC172_Tiedowns2">
+			<UseTemplate Name="ASOBO_GT_Update">
+				<FREQUENCY>30</FREQUENCY>                
+				<UPDATE_CODE>(A:GROUND VELOCITY, Knots) 0.10 &gt; (A:SIM ON GROUND, Bool) 0 == or if{ 0 (&gt;L:BAGOLUC172_TIEDOWNS) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		
+		<!-- COVERS ###################################### -->
+		<Component ID="bagoluC172_covers1" Node="bagoluC172_Covers">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_COVERS,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>	
+		<Component ID="bagoluC172_covers2" Node="bagoluC172_AOAPitotCover">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_COVERS,bool) (L:BAGOLUC172_AOA_VISIBLE,bool) and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>	
+		<Component ID="bagoluC172_covers3">
+			<UseTemplate Name="ASOBO_GT_Update">
+				<FREQUENCY>30</FREQUENCY>
+				<UPDATE_CODE>(A:GENERAL ENG RPM:1,RPM) 0.10 &gt; if{ 0 (&gt;L:BAGOLUC172_COVERS) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- AOA PITOT ###################################### -->
+		<Component ID="bagoluC172_aoapitot1" Node="bagoluC172_AOAPitot">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_AOA_VISIBLE,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>	
+
+		<!-- GPU ###################################### -->
+		<Component ID="bagoluC172_gpu1" Node="bagoluC172_power_trap_door_closed">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_GPU_VISIBLE,bool) !</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_gpu2" Node="bagoluC172_power_trap_door_opened">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_GPU_VISIBLE,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_gpu3" Node="bagoluC172_power_gpu_unit">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_GPU_VISIBLE,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_gpu4">
+			<UseTemplate Name="ASOBO_GT_Update">
+				<FREQUENCY>30</FREQUENCY>                
+				<UPDATE_CODE>(A:GROUND VELOCITY, Knots) 0.10 &gt; (A:SIM ON GROUND, Bool) 0 == or if{ 0 (&gt;L:BAGOLUC172_GPU_VISIBLE) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- PILOTS (c) JONX tips ###################################### -->
+		<Component ID="bagoluC172_PILOT_VISIBILITY_TEMPLATE" Node="PILOT_0">
+			<UseTemplate Name="ASOBO_GT_Visibility">
+				<VISIBILITY_CODE>
+					(A:CAMERA STATE, Enum) 2 != if{
+						(A:PAYLOAD STATION WEIGHT:1, pound) 0 &gt;
+					} els{
+						(A:PAYLOAD STATION WEIGHT:1, pound) 0 &gt; (L:BAGOLUC172_PILOT_VISIBLE,bool) and
+					}
+				</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_COPILOT_VISIBILITY_TEMPLATE" Node="PILOT_1">
+			<UseTemplate Name="ASOBO_GT_Visibility">
+				<VISIBILITY_CODE>
+					(A:CAMERA STATE, Enum) 2 != if{
+						(A:PAYLOAD STATION WEIGHT:2, pound) 0 &gt; (L:BAGOLUC172_FRONT_RIGHT_SEAT,bool) (L:BAGOLUC172_SKYDIVING,bool) not and and 
+					} els{
+						(A:PAYLOAD STATION WEIGHT:2, pound) 0 &gt; (L:BAGOLUC172_FRONT_RIGHT_SEAT,bool) (L:BAGOLUC172_SKYDIVING,bool) not (L:BAGOLUC172_COPILOT_VISIBLE,bool) and and and
+					}
+				</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- DOORS,WINDOWS ###################################### -->
+		<Component ID="bagoluC172_Door_left" Node="Door_left_axe0">
+			<UseTemplate Name="ASOBO_GT_Switch_Code">
+				<NODE_ID>Door_left_axe0</NODE_ID>
+				<ANIM_NAME>bagoluC172_Door_left</ANIM_NAME>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_CODE>(L:XML_bagoluC172_Door_left,bool) 100 *</ANIM_CODE>
+				<LEFT_SINGLE_CODE>(L:XML_bagoluC172_Door_left,bool) ! (&gt;L:XML_bagoluC172_Door_left,bool)</LEFT_SINGLE_CODE>
+				<TOOLTIPID>LEFT DOOR</TOOLTIPID>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Window_left" Node="Door_left_window_axe">
+			<UseTemplate Name="ASOBO_GT_Switch_Code">
+				<NODE_ID>Door_left_window_axe</NODE_ID>
+				<ANIM_NAME>bagoluC172_Window_left</ANIM_NAME>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_CODE>(L:XML_bagoluC172_Window_left,bool) 100 *</ANIM_CODE>
+				<LEFT_SINGLE_CODE>(L:XML_bagoluC172_Window_left,bool) ! (&gt;L:XML_bagoluC172_Window_left,bool)</LEFT_SINGLE_CODE>
+				<TOOLTIPID>LEFT WINDOW</TOOLTIPID>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Door_right1_vis" Node="Door_right_axe0">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool) not</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Door_right1" Node="Door_right_axe0">
+			<UseTemplate Name="ASOBO_GT_Switch_Code">
+				<NODE_ID>Door_right_axe0</NODE_ID>
+				<ANIM_NAME>bagoluC172_Door_right</ANIM_NAME>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_CODE>(L:XML_bagoluC172_Door_right,bool) 100 *</ANIM_CODE>
+				<LEFT_SINGLE_CODE>(L:XML_bagoluC172_Door_right,bool) ! (&gt;L:XML_bagoluC172_Door_right,bool)</LEFT_SINGLE_CODE>
+				<TOOLTIPID>RIGHT DOOR</TOOLTIPID>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Door_right2_vis" Node="Door_right_visib1">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Door_right2" Node="Door_right_axe1">
+			<UseTemplate Name="ASOBO_GT_Switch_Code">
+				<NODE_ID>Door_right_axe1</NODE_ID>
+				<ANIM_NAME>bagoluC172_Door_right2</ANIM_NAME>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_CODE>(L:XML_bagoluC172_Door_right,bool) 100 *</ANIM_CODE>
+				<LEFT_SINGLE_CODE>(L:XML_bagoluC172_Door_right,bool) ! (&gt;L:XML_bagoluC172_Door_right,bool)</LEFT_SINGLE_CODE>
+				<TOOLTIPID>RIGHT DOOR</TOOLTIPID>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_Window_right" Node="Door_right_window_axe">
+			<UseTemplate Name="ASOBO_GT_Switch_Code">
+				<NODE_ID>Door_right_window_axe</NODE_ID>
+				<ANIM_NAME>bagoluC172_Window_right</ANIM_NAME>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_CODE>(L:XML_bagoluC172_Window_right,bool) 100 *</ANIM_CODE>
+				<LEFT_SINGLE_CODE>(L:XML_bagoluC172_Window_right,bool) ! (&gt;L:XML_bagoluC172_Window_right,bool)</LEFT_SINGLE_CODE>
+				<TOOLTIPID>RIGHT WINDOW</TOOLTIPID>
+			</UseTemplate>
+		</Component>
+		<!-- SKYDIVING STEP ###################################### -->
+		<Component ID="bagoluC172_skydiving_step_vis" Node="Skydiving-step-axe0">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_SKYDIVING,bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- MANUAL DEFROST ################################### -->
+		<Component ID="bagoluC172_defrost2" Node="WINDSHIELD-part001">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:XML_bagoluC172_windshield_defrosted, bool) !</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_defrost3" Node="WINDSHIELD-part002">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:XML_bagoluC172_windshield_defrosted, bool)</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- CARGOS ################################### -->
+		<Component ID="bagoluC172_cargo_bags0" Node="bagoluC172_bags">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_BAGS,bool) (L:BAGOLUC172_CARGO_UNLOAD,bool) and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_luggage0" Node="bagoluC172_luggage">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>
+					(L:BAGOLUC172_CARGO_L_EMPTY,bool) (L:BAGOLUC172_CARGO_R_EMPTY,bool) and 
+					(L:BAGOLUC172_BACK_SEATS,bool) or
+					(L:BAGOLUC172_CARGO_LUGGAGE,bool) and
+					(L:BAGOLUC172_CARGO_UNLOAD,bool) and
+				</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_camping0" Node="bagoluC172_camping">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_LR_CAMPING,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_crates0" Node="bagoluC172_crates_l">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_CRATES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_crates1" Node="bagoluC172_crates_r">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_CRATES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_cbboxes0" Node="bagoluC172_cbboxes_l">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_CBBOXES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_cbboxes1" Node="bagoluC172_cbboxes_r">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_CBBOXES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_tanks0" Node="bagoluC172_tanks_l">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_TANKS,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_tanks1" Node="bagoluC172_tanks_r">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_TANKS,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_fcases0" Node="bagoluC172_fcases_l">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_L_FCASES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_fcases1" Node="bagoluC172_fcases_r">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:BAGOLUC172_CARGO_R_FCASES,bool) (L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="bagoluC172_cargo_plateforms3" Node="bagoluC172_plateform_outside">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>
+					(L:BAGOLUC172_CARGO_R_CRATES,bool) (L:BAGOLUC172_CARGO_R_CBBOXES,bool) (L:BAGOLUC172_CARGO_R_TANKS,bool) (L:BAGOLUC172_CARGO_R_FCASES,bool) or or or
+					(L:BAGOLUC172_CARGO_L_CRATES,bool) (L:BAGOLUC172_CARGO_L_CBBOXES,bool) (L:BAGOLUC172_CARGO_L_TANKS,bool) (L:BAGOLUC172_CARGO_L_FCASES,bool) or or or or
+					(L:BAGOLUC172_BACK_SEATS,bool) ! (L:BAGOLUC172_CARGO_UNLOAD,bool) and and
+				</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+
+		<!-- Effects ###################################### -->
+		<Component ID="EFFECTS">
+			<Component ID="BAGOLUC172_starterfx1">
+				<UseTemplate Name="ASOBO_GT_Update">
+					<FREQUENCY>30</FREQUENCY>
+					<UPDATE_CODE>
+						(A:GENERAL ENG STARTER:1,bool) (A:general eng combustion:1, bool) 0 == and if{
+							1 (&gt;L:BAGOLUC172_starterfx_on,bool) 
+						}
+						(L:BAGOLUC172_starterfx_on,bool) if{
+							(L:BAGOLUC172_starterfx_count,number) ++ (&gt;L:BAGOLUC172_starterfx_count,number)
+						}
+						(L:BAGOLUC172_starterfx_count,number) 50 &gt; if{ 
+							0 (&gt;L:BAGOLUC172_starterfx_count,number) 
+							0 (&gt;L:BAGOLUC172_starterfx_on,bool)
+						}
+					</UPDATE_CODE>
+				</UseTemplate>
+			</Component>
+			<Component ID="BAGOLUC172_starterfx2">
+				<Parameters Type="Override">
+					<FX_GUID>{07E2893C-247A-4A87-B857-5B56BCCDEF54}</FX_GUID>
+					<FX_CODE>(L:BAGOLUC172_starterfx_count,number) 30 &gt;</FX_CODE>
+				</Parameters>
+				<Component ID="BAGOLUC172_starterfx3" Node="bagoluC172_fx1">
+					<UseTemplate Name="ASOBO_GT_FX"/>
+				</Component>
+			</Component>
+		</Component>
+	</Behaviors>
+
+	<!-- ROPES ###################################### -->
+	<Animation name="Ropes" guid="d6a73d1a-eba1-4b28-b09d-6d0cd1826af3" type="Standard" length="39" typeParam="AutoPlay" />
+	
+</ModelInfo>
+

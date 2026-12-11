@@ -1,0 +1,384 @@
+:root {
+  --bodyHeightScale: 1; }
+ 
+html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+html body {
+    -webkit-user-select: none;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: black;
+    background-color: white;
+    font-family: Arial;
+    font-size: 32px;
+} 
+h1 {
+    text-align: center;
+    margin-top: 3px;
+
+}
+h2,h3 {
+    margin-top: 0px;
+}
+.copyright {
+    text-align: right;
+}
+.bottomnote {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    font-size: 0.75em;
+}
+.pagerbuttons {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    text-align: right;
+}
+.bagoluc172-PagerButton {
+    height: 35px;
+    width: 40px;
+    background-color: white;
+    font-size: 32px;
+    border: solid white;
+    border-width: 0px;
+}
+.bagoluc172-CargoButton,
+.bagoluc172-OptionButton {
+    height: 35px;
+    width: 35px;
+    background-color: white;
+    border-radius: 35%;
+    border: solid black;
+    border-width: 2px;
+}
+.bagoluc172-SaveButton {
+    height: 35px;
+    width: 35px;
+    background-color: #aaa;
+    border-radius: 20%;
+    border: solid black;
+    border-width: 2px;
+}
+#BOOK_PAGE0,
+#BOOK_PAGE1,
+#BOOK_PAGE2,
+#BOOK_PAGE9 {
+    display: hidden;
+}
+#BOOK_PAGE9 {
+    position: absolute;
+    top: 140px;
+    left: 0px;
+}
+.debug1 {
+    left: 4px;
+    top: 140px;
+}
+.label_l {
+    position: fixed;
+    text-align: left;
+}
+.label_r {
+    position: fixed;
+    text-align: right;
+}
+.label_t {
+    text-decoration: underline;
+}
+.planeface {
+    position: fixed;
+    left: 180px;
+    top: 185px;
+}
+.planeface img {
+    width: 600px;
+    height: 298px;
+}
+#extopts {
+    left: 4px;
+    top: 140px;
+}
+#optroofwindows {
+    left: 20px;
+    top: 200px;
+}
+#optcovers {
+    left: 20px;
+    top: 240px;
+}
+#optfairings {
+    left: 20px;
+    top: 280px;
+}
+#optfairingsfront{
+    left: 20px;
+    top: 320px;
+}
+#optfairingsback {
+    left: 20px;
+    top: 360px;
+}
+#optfairingsstyle {
+    left: 20px;
+    top: 400px;
+}
+#optanchor{
+    left: 20px;
+    top: 400px;
+}
+#opttiedowns {
+    right: 20px;
+    top: 360px;
+}
+#optchocks {
+    right: 20px;
+    top: 400px;
+}
+#optgpu{
+    right: 20px;
+    top: 440px;
+}
+#saveopts {
+    left: 4px;
+    top: 780px;
+}
+#optsaveall {
+    left: 20px;
+    top: 840px;
+}
+#optstatesaving {
+    left: 20px;
+    top: 920px;
+}
+#optcolddark {
+    left: 20px;
+    top: 880px;
+}
+
+.panelface {
+    position: fixed;
+    left: 50px;
+    top: 200px;
+}
+.panelface img {
+    width: 600px;
+    height: 255px;
+}
+#intopts {
+    left: 4px;
+    top: 140px;
+}
+#optchecklists {
+    left: 20px;
+    top: 200px;
+}
+#optbuttonlist {
+    left: 20px;
+    top: 240px;
+}
+#optcardlist {
+    left: 20px;
+    top: 280px;
+}
+#optcompass {
+    right: 20px;
+    top: 200px;
+}
+#optcompass0 {
+    right: 20px;
+    top: 320px;
+}
+#optcompass1 {
+    right: 20px;
+    top: 240px;
+}
+#optcompass2 {
+    right: 20px;
+    top: 280px;
+}
+#opthidemanuallogo {
+    left: 20px;
+    top: 480px;
+}
+#optcover {
+    right: 20px;
+    top: 480px;
+}
+#optflightdir {
+    left: 20px;
+    top: 540px;
+}
+#optfdgyro {
+    left: 20px;
+    top: 580px;
+}
+#optfdhsi {
+    left: 20px;
+    top: 620px;
+}
+#optfdg5{
+    left: 20px;
+    top: 660px;
+}
+#opthoriz{
+    left: 20px;
+    top: 720px;
+}
+#opthzstd{
+    left: 20px;
+    top: 760px;
+}
+#opthzg5{
+    left: 20px;
+    top: 800px;
+}
+#optinst {
+    left: 20px;
+    top: 860px;
+}
+#optaoa {
+    left: 20px;
+    top: 900px;
+}
+#optradiostack {
+    right: 20px;
+    top: 540px;
+}
+#optrsvfr {
+    right: 20px;
+    top: 580px;
+}
+#optrsradios {
+    right: 20px;
+    top: 620px;
+}
+#optrskln90b{
+    right: 20px;
+    top: 660px;
+}
+#optrsg430{
+    right: 20px;
+    top: 700px;
+}
+#optrstds750 {
+    right: 20px;
+    top: 740px;
+}
+#optrspms750 {
+    right: 20px;
+    top: 780px;
+}
+
+.cargoface {
+    position: fixed;
+    left: 230px;
+    top: 185px;
+}
+.cargoface img {
+    width: 278px;
+    height: 760px;
+}
+#cargoopts {
+    left: 4px;
+    top: 140px;
+}
+#optpilotvisible {
+    right: 539px;
+    top: 320px;
+}
+#optstuff {
+    right: 539px;
+    top: 400px;
+}
+#optskydiving {
+    left: 520px;
+    top: 440px;
+}
+#optcopilotvisible {
+    left: 520px;
+    top: 320px;
+}
+#optfrontrightseat {
+    left: 520px;
+    top: 360px;
+}
+#optbackseats {
+    right: 539px;
+    top: 560px;
+}
+#optpaxright {
+    left: 520px;
+    top: 520px;
+}
+#optpaxleft {
+    right: 539px;
+    top: 520px;
+}
+#optluggage {
+    left: 520px;
+    top: 566px;
+}
+#optcampingleft {
+    right: 539px;
+    top: 660px;
+}
+#optcampingright {
+    left: 520px;
+    top: 660px;
+}
+#optcratesleft {
+    right: 539px;
+    top: 700px;
+}
+#optcratesright {
+    left: 520px;
+    top: 700px;
+}
+#optboxesleft {
+    right: 539px;
+    top: 740px;
+}
+#optboxesright {
+    left: 520px;
+    top: 740px;
+}
+#opttanksleft {
+    right: 539px;
+    top: 780px;
+}
+#opttanksright {
+    left: 520px;
+    top: 780px;
+}
+#optcasesleft {
+    right: 539px;
+    top: 820px;
+}
+#optcasesright {
+    left: 520px;
+    top: 820px;
+}
+#optemptyleft {
+    right: 539px;
+    top: 860px;
+}
+#optemptyright {
+    left: 520px;
+    top: 860px;
+}
+#optunload {
+    right: 419px;
+    top: 930px;
+}
+#optbags {
+    left: 390px;
+    top: 930px;
+}
