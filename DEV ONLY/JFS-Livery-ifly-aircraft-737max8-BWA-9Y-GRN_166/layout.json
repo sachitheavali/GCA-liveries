@@ -23,7 +23,7 @@
     {
       "path": "SimObjects/Airplanes/iFly737MAX8_BWA-9Y-GRN_166seat/texture.9Y-GRN/IFLY737MAX8_FUSELAGE1.PNG.DDS",
       "size": 16777344,
-      "date": 134255825770000000
+      "date": 134421789853092599
     },
     {
       "path": "SimObjects/Airplanes/iFly737MAX8_BWA-9Y-GRN_166seat/texture.9Y-GRN/IFLY737MAX8_FUSELAGE1.PNG.DDS.json",
@@ -512,13 +512,13 @@
     },
     {
       "path": "SimObjects/Airplanes/iFly737MAX8_BWA-9Y-GRN_166seat/texture.9Y-GRN/IFLY737MAX_CUSTOM02.PNG.DDS",
-      "size": 4194432,
-      "date": 133728791220000000
+      "size": 5592580,
+      "date": 134421793279848896
     },
     {
       "path": "SimObjects/Airplanes/iFly737MAX8_BWA-9Y-GRN_166seat/texture.9Y-GRN/IFLY737MAX_CUSTOM02.PNG.DDS.json",
       "size": 119,
-      "date": 133696955680000000
+      "date": 134259867629578878
     },
     {
       "path": "SimObjects/Airplanes/iFly737MAX8_BWA-9Y-GRN_166seat/texture.9Y-GRN/iFly737MAX_Custom03.png.dds",
@@ -783,7 +783,7 @@
     {
       "path": "SimObjects/Airplanes/iFly737MAX8_BWA-9Y-GRN_166seat/texture.9Y-GRN/IFLY737MAX_TIREC.PNG.DDS",
       "size": 5592560,
-      "date": 134261964512786205
+      "date": 134421790427894372
     },
     {
       "path": "SimObjects/Airplanes/iFly737MAX8_BWA-9Y-GRN_166seat/texture.9Y-GRN/IFLY737MAX_TIREC.PNG.DDS.json",
