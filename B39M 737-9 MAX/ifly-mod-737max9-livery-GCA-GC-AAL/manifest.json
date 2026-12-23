@@ -1,0 +1,20 @@
+{
+  "dependencies": [
+    {
+      "name": "ifly-mod-737max9-stretch",
+      "package_version": "0.1.0"
+    }
+  ],
+  "content_type": "LIVERY",
+  "title": "Grand Caribbean GC-AAL (iFly 737-MAX9)",
+  "manufacturer": "iFly",
+  "creator": "9Y_Aviation",
+  "package_version": "1.1.0.6",
+  "minimum_game_version": "1.37.19",
+  "release_notes": {
+    "neutral": {
+      "LastUpdate": "",
+      "OlderHistory": ""
+    }
+  }
+}
